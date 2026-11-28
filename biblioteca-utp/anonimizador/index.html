@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Anonimizador de datos · Biblioteca Jorge Roa Martínez</title>
+<link rel="icon" href="assets/img/buho.png" type="image/png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+<body>
+<h1 class="sr-only">Anonimizador de datos · Biblioteca Jorge Roa Martínez</h1>
+
+<div class="bar">
+<div class="wrap">
+<p class="privacy" role="note"><img src="assets/img/buho.png" alt="Búho Biblioteca Jorge Roa Martínez" class="owl" width="44" height="28"><span><b>Todo ocurre en tu navegador.</b> Ningún texto, tabla ni imagen se envía a internet ni queda guardado al cerrar la página.</span></p>
+<div class="tabs" role="tablist" aria-label="Tipo de contenido">
+<button type="button" role="tab" id="t-texto" aria-controls="p-texto" aria-selected="true">Texto</button>
+<button type="button" role="tab" id="t-tabla" aria-controls="p-tabla" aria-selected="false" tabindex="-1">Tabla (CSV o Excel)</button>
+<button type="button" role="tab" id="t-imagen" aria-controls="p-imagen" aria-selected="false" tabindex="-1">Imagen o captura</button>
+</div>
+</div>
+</div>
+
+<main class="wrap">
+<p class="frame-note" id="frameNote" hidden>Estás usando la herramienta dentro de otra página. Si una descarga no inicia, usa los botones <b>Copiar</b>: el resultado queda listo para pegar en Word, Excel o tu editor de imágenes.</p>
+
+<!-- TEXTO -->
+<section class="panel on" id="p-texto" role="tabpanel" aria-labelledby="t-texto">
+<ol class="steps">
+<li><b>Pega el texto</b>Un capítulo, una transcripción o un anexo.</li>
+<li><b>Elige qué buscar</b>Agrega los nombres y lugares que la herramienta no puede adivinar.</li>
+<li><b>Revisa y copia</b>Los datos quedan como códigos consistentes: PERSONA_1, CORREO_1.</li>
+</ol>
+<div class="grid2">
+<div class="card">
+<h2>Texto original</h2>
+<p class="hint">Pega el texto y pulsa Anonimizar. Los datos detectados aparecen como códigos en el resultado.</p>
+<label class="sr-only" for="txtIn">Texto original</label>
+<textarea id="txtIn" placeholder="Pega aquí el texto. Ejemplo: Entrevista a Gloria Patiño (C.C. 42.123.987). Contacto: gloria.patino@gmail.com, 310 555 0198."></textarea>
+<fieldset class="opts">
+<legend>Qué detectar</legend>
+<label><input type="checkbox" data-k="correo" checked> Correos</label>
+<label><input type="checkbox" data-k="telefono" checked> Teléfonos</label>
+<label><input type="checkbox" data-k="documento" checked> Cédulas y NIT</label>
+<label><input type="checkbox" data-k="clave" checked> Claves y tokens</label>
+<label><input type="checkbox" data-k="url" checked> Enlaces</label>
+<label><input type="checkbox" data-k="ip" checked> Direcciones IP</label>
+<label><input type="checkbox" data-k="fecha"> Fechas exactas</label>
+</fieldset>
+<div class="field"><label for="names">Nombres de personas (separados por comas)</label><input type="text" id="names" autocomplete="off" placeholder="Gloria Patiño, don Arturo"></div>
+<div class="field"><label for="places">Lugares, instituciones o empresas que identifican</label><input type="text" id="places" autocomplete="off" placeholder="El Manzano, I.E. Los Pinos, Bebidas XYZ"></div>
+<div class="btns"><button type="button" class="btn primary" id="btnAnon">Anonimizar</button><button type="button" class="btn" id="btnEj">Cargar ejemplo</button><button type="button" class="btn" id="btnClr">Limpiar</button></div>
+</div>
+<div class="card">
+<h2>Resultado</h2>
+<p class="hint">Revísalo: ninguna herramienta reemplaza tu lectura. Los rasgos indirectos (cargo único, fecha exacta) se corrigen a mano.</p>
+<div class="out" id="txtOut" aria-live="polite"></div>
+<div class="stats" id="txtStats"></div>
+<div class="btns"><button type="button" class="btn primary" id="btnCopy" disabled>Copiar resultado</button><button type="button" class="btn" id="btnTxt" disabled>Descargar .txt</button></div>
+<div class="btns"><button type="button" class="btn gold" id="btnKeyCopy" disabled>Copiar tabla de códigos</button><button type="button" class="btn" id="btnKey" disabled>Descargar tabla de códigos</button></div>
+<p class="msg" id="txtMsg" role="status"></p>
+<div class="warn"><b>La tabla de códigos es privada.</b> Relaciona cada código con el dato real: guárdala aparte y nunca la anexes al trabajo.</div>
+</div>
+</div>
+</section>
+
+<!-- TABLA -->
+<section class="panel" id="p-tabla" role="tabpanel" aria-labelledby="t-tabla" hidden>
+<ol class="steps">
+<li><b>Carga la tabla</b>Archivo .csv o celdas copiadas de Excel.</li>
+<li><b>Decide por columna</b>Eliminar, codificar, generalizar o conservar. La herramienta sugiere según el encabezado.</li>
+<li><b>Copia o descarga</b>La tabla anonimizada y, aparte, la tabla de códigos.</li>
+</ol>
+<div class="card">
+<h2>Datos de entrada</h2>
+<p class="hint">En Excel: selecciona las celdas con los encabezados, cópialas y pégalas aquí. También puedes guardar la hoja como CSV y cargarla.</p>
+<div class="grid2">
+<div><label class="sr-only" for="csvIn">Pegar celdas</label><textarea id="csvIn" class="short" placeholder="nombre	cedula	edad	barrio&#10;Laura Gómez	1088123456	34	Villa Santana"></textarea></div>
+<div class="drop"><label for="csvFile"><b>Cargar archivo .csv</b></label><input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv"><span>Para .xlsx: Archivo › Guardar como › CSV UTF-8.</span></div>
+</div>
+<div class="btns"><button type="button" class="btn primary" id="btnLeer">Leer tabla</button><button type="button" class="btn" id="btnEjT">Cargar ejemplo</button></div>
+<p class="msg" id="tblMsg" role="status"></p>
+</div>
+<div class="card gap" id="colsCard" hidden>
+<h2>Qué hacer con cada columna</h2>
+<p class="hint">Las sugerencias salen del nombre de la columna. Cámbialas si no corresponden. Barrios, veredas y municipios se generalizan a mano (por ejemplo, barrio → comuna).</p>
+<div class="tbox"><table id="colsTable"></table></div>
+<div class="btns"><button type="button" class="btn primary" id="btnAplicar">Aplicar</button></div>
+</div>
+<div class="card gap" id="resCard" hidden>
+<h2>Vista previa del resultado</h2>
+<p class="hint" id="resInfo"></p>
+<div class="tbox"><table id="resTable"></table></div>
+<div class="btns"><button type="button" class="btn primary" id="btnTsv">Copiar tabla (para pegar en Excel)</button><button type="button" class="btn" id="btnCsv">Descargar CSV</button></div>
+<div class="btns"><button type="button" class="btn gold" id="btnKeyTCopy">Copiar tabla de códigos</button><button type="button" class="btn" id="btnKeyT">Descargar tabla de códigos</button></div>
+<p class="msg" id="resMsg" role="status"></p>
+<div class="warn"><b>Cuéntalo en la metodología:</b> «Se eliminaron nombres y documentos, se asignaron códigos consecutivos y las edades se agruparon en rangos de diez años».</div>
+</div>
+</section>
+
+<!-- IMAGEN -->
+<section class="panel" id="p-imagen" role="tabpanel" aria-labelledby="t-imagen" hidden>
+<ol class="steps">
+<li><b>Carga la imagen</b>Captura de pantalla, foto o figura (PNG o JPG).</li>
+<li><b>Tapa los datos</b>Arrastra sobre cada rostro, clave, correo o placa.</li>
+<li><b>Copia o descarga</b>Una imagen nueva, sin los datos debajo y sin metadatos (GPS, cámara).</li>
+</ol>
+<div class="card">
+<h2>Tapar datos en una imagen</h2>
+<p class="hint">El recuadro se funde con los píxeles: a diferencia de un rectángulo en Word, no se puede quitar después.</p>
+<div class="drop"><label for="imgFile"><b>Cargar imagen</b></label><input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp"></div>
+<fieldset class="opts">
+<legend>Cómo tapar</legend>
+<label><input type="radio" name="modo" value="negro" checked> Bloque negro</label>
+<label><input type="radio" name="modo" value="pixel"> Pixelado fuerte</label>
+</fieldset>
+<div class="btns"><button type="button" class="btn" id="btnUndo" disabled>Deshacer</button><button type="button" class="btn" id="btnReset" disabled>Volver al original</button><button type="button" class="btn primary" id="btnImgCopy" disabled>Copiar imagen</button><button type="button" class="btn" id="btnPng" disabled>Descargar imagen</button></div>
+<p class="msg" id="imgMsg" role="status"></p>
+<div class="canvasbox" id="cbox" hidden><canvas id="cv" aria-label="Imagen para anonimizar: arrastra para tapar una zona"></canvas></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Biblioteca Jorge Roa Martínez · Biblioteca e Información Científica · Universidad Tecnológica de Pereira</span><span>¿Dudas? repositorioutp@utp.edu.co</span></div></footer>
+</body>
+</html>
