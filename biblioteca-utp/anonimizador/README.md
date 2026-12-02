@@ -1,13 +1,15 @@
-# Anonimizador de datos · Biblioteca Jorge Roa Martínez (UTP)
+# Antifaz · Anonimizador de datos personales · Biblioteca Jorge Roa Martínez (UTP)
 
-Herramienta interna de la Biblioteca e Información Científica (BIC) para quitar o
+**Antifaz** es la herramienta interna de la Biblioteca e Información Científica (BIC) para quitar o
 reemplazar datos personales de **textos**, **tablas (Excel .xlsx y CSV)** e
 **imágenes** antes de publicar un trabajo de grado en el Repositorio Institucional.
 Acompaña la *Guía de anonimización de datos personales* (Repositorio UTP,
-[hdl 11059/17518](https://hdl.handle.net/11059/17518)).
+[hdl 11059/17516](https://hdl.handle.net/11059/17516)). La herramienta está registrada
+en el Repositorio como aplicativo ([hdl 11059/17518](https://hdl.handle.net/11059/17518)).
 
 - **Herramienta:** `https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/anonimizador/`
 - **Versión:** 1.1 · diciembre de 2026
+- **Nombre:** «Antifaz» es el nombre para la comunidad académica; «anonimizador de datos» se conserva como descriptor para que la encuentren por búsqueda.
 
 ## Qué hace
 
@@ -38,7 +40,7 @@ códigos privada**.
 
 ```html
 <iframe src="https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/anonimizador/"
-        title="Anonimizador de datos · Biblioteca Jorge Roa Martínez"
+        title="Antifaz · Anonimizador de datos personales · Biblioteca Jorge Roa Martínez"
         width="100%" height="1000" loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="clipboard-write"
