@@ -31,7 +31,7 @@ códigos privada**.
 | Sin servidores de terceros | JSZip 3.10.1 (lectura de .xlsx) se sirve desde `../comun/vendor/` con su licencia. Ninguna petición fuera del sitio. |
 | Seguridad | CSP estricta: `script-src 'self'`, `style-src 'self'`, `connect-src 'none'` (la página no puede enviar datos a ningún servidor), sin `eval`. Sin cookies ni almacenamiento local. |
 | Despliegue | GitHub Pages. No necesita servidor ni backend. |
-| Identidad | Colores UTP (#00204A, #003DA5, #F2A900), búho oficial y marca «Herramienta interna · BIC · UTP». Modo claro y oscuro. |
+| Identidad | La misma de la Guía de anonimización (hdl 11059/17516): navy plano #00204A, tarjetas #143159, dorado institucional #F2A900 (el de las demás herramientas de la BIC), búho oficial (`../comun/img/logo-bic-utp.svg`, y su recorte sin texto en `assets/img/buho-marca.svg` para la marca de agua y el ícono), etiqueta «Repositorio Institucional · UTP» y marca «Herramienta interna · BIC · UTP». Modo claro y oscuro. |
 
 ### Código de inserción para el campus
 

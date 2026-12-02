@@ -8,7 +8,7 @@
 <meta name="description" content="Antifaz: herramienta de la Biblioteca Jorge Roa Martínez (UTP) para quitar o reemplazar datos personales de textos, tablas e imágenes antes de publicar un trabajo de grado. Todo se procesa en el navegador.">
 <meta name="color-scheme" content="light dark">
 <title>Antifaz · Anonimizador de datos personales · Biblioteca Jorge Roa Martínez</title>
-<link rel="icon" href="assets/img/buho.png" type="image/png">
+<link rel="icon" href="assets/img/buho-marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="../comun/vendor/jszip.min.js" defer></script>
 <script src="assets/js/app.js" defer></script>
@@ -17,9 +17,16 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <div class="bar">
-  <div class="wrap">
-    <h1 class="brand"><span class="brand-name">Antifaz</span><span class="brand-tag">Protege los datos personales de tu investigación antes de publicarla · Anonimizador de datos</span></h1>
-    <p class="privacy" role="note"><img src="assets/img/buho.png" alt="Búho Biblioteca Jorge Roa Martínez" class="owl" width="44" height="28"><span><b>Todo ocurre en tu navegador.</b> Ningún texto, tabla ni imagen se envía a internet ni queda guardado al cerrar la página.</span></p>
+  <div class="wrap hero">
+    <img class="watermark" src="assets/img/buho-marca.svg" alt="" aria-hidden="true">
+    <div class="hero-top">
+      <img class="logo" src="../comun/img/logo-bic-utp.svg" alt="Biblioteca Jorge Roa Martínez, Universidad Tecnológica de Pereira" width="120" height="115">
+      <span class="pill">Repositorio Institucional · UTP</span>
+    </div>
+    <p class="eyebrow">Herramienta para estudiantes y directores de trabajos de grado</p>
+    <h1 class="brand"><span class="brand-name">Antifaz</span> <span class="brand-sub">anonimizador de datos personales</span></h1>
+    <p class="lead">Protege a las personas que aparecen en tu trabajo de grado para que pueda publicarse en acceso abierto, sin riesgos frente a la Ley 1581 de 2012.</p>
+    <p class="privacy" role="note"><b>Todo ocurre en tu navegador.</b> Ningún texto, tabla ni imagen se envía a internet ni queda guardado al cerrar la página.</p>
     <div class="tabs" role="tablist" aria-label="Tipo de contenido">
       <button type="button" role="tab" id="t-texto" aria-controls="p-texto" aria-selected="true">Texto</button>
       <button type="button" role="tab" id="t-tabla" aria-controls="p-tabla" aria-selected="false" tabindex="-1">Tabla (Excel o CSV)</button>
