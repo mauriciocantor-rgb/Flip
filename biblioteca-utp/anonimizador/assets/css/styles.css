@@ -1,4 +1,4 @@
-/* Anonimizador de datos · Biblioteca Jorge Roa Martínez (UTP) · v1.1 */
+/* Antifaz · Anonimizador de datos · Biblioteca Jorge Roa Martínez (UTP) · v1.1 */
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../../../comun/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../../../comun/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Noto Sans";src:url("../../../comun/fonts/noto-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -62,6 +62,9 @@ a{color:var(--link)}
 .bar :focus-visible,footer :focus-visible{outline-color:var(--gold)}
 
 .bar{background:var(--navy);background-image:var(--band);color:#fff;padding-top:14px}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}
+.brand-name{font-size:30px;line-height:1.1;font-weight:700;color:#fff;letter-spacing:.01em}
+.brand-tag{font-family:"Noto Sans",sans-serif;font-size:15px;font-weight:400;color:#DCE6F7}
 .privacy{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:8px 14px;border-radius:10px;background:rgba(242,169,0,.14);border:1px solid rgba(242,169,0,.6);font-size:14px;color:#FFF3D1}
 .owl{flex:none;width:44px;height:auto}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
