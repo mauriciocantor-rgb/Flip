@@ -1,4 +1,4 @@
-/* Anonimizador de datos · Biblioteca Jorge Roa Martínez (UTP) · v1.1
+/* Antifaz · Anonimizador de datos · Biblioteca Jorge Roa Martínez (UTP) · v1.1
    Todo se procesa en el navegador: no hay peticiones de red (CSP connect-src 'none'). */
 (function () {
 'use strict';
