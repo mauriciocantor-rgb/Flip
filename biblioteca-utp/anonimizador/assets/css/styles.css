@@ -7,10 +7,10 @@
 @font-face{font-family:"Noto Sans Mono";src:url("../../../comun/fonts/noto-sans-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Sans Mono";src:url("../../../comun/fonts/noto-sans-mono-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
 
-/* Identidad de la Guía de anonimización (hdl 11059/17516): navy #00204A plano, tarjetas #143159, dorado institucional #F2A900 (el de las demás herramientas), texto claro #DCE6F7 */
+/* Identidad de la línea de anonimización («Así no. Así sí.»): degradado #081F48 → #173C9F, búho en marca de agua, dorado institucional #F2A900, texto claro #DCE6F7 */
 :root{
   color-scheme:light;
-  --navy:#00204A;--blue:#003DA5;--gold:#F2A900;--navy-card:#143159;--band:none;
+  --navy:#081F48;--blue:#003DA5;--gold:#F2A900;--navy-card:rgba(8,31,72,.55);--band:linear-gradient(165deg,#081F48 0%,#173C9F 100%);
   --bg:#F4F6FA;--card:#FFFFFF;--ink:#1B2333;--muted:#4A5468;--line:#D5DCE8;--title:#00204A;
   --field:#FFFFFF;--field-line:#6B7890;--out:#FBFCFE;
   --link:#003DA5;--btn-ink:#003DA5;--btn-line:#003DA5;--btn-bg:#FFFFFF;
@@ -61,10 +61,10 @@ a{color:var(--link)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .bar :focus-visible,footer :focus-visible{outline-color:var(--gold)}
 
-.bar{background:var(--navy);color:#fff;overflow:hidden}
+.bar{background:var(--navy);background-image:var(--band);color:#fff;overflow:hidden}
 .hero{position:relative;padding-top:28px}
 .hero>*:not(.watermark){position:relative}
-.watermark{position:absolute;right:-40px;top:70px;width:520px;max-width:none;opacity:.08;pointer-events:none}
+.watermark{position:absolute;right:-40px;top:70px;width:520px;max-width:none;opacity:.1;pointer-events:none}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
 .logo{width:120px;height:auto}
 .pill{background:var(--gold);color:#00204A;font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
@@ -77,7 +77,7 @@ a{color:var(--link)}
 .privacy b{color:#fff}
 @media (max-width:640px){.logo{width:88px}.brand{font-size:34px}.watermark{width:340px;top:110px;right:-80px}.pill{font-size:11px;padding:6px 12px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;min-height:44px;border:0;border-radius:10px 10px 0 0;background:var(--navy-card);color:#DCE6F7;cursor:pointer}
+.tabs button{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;min-height:44px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);color:#DCE6F7;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--bg);color:var(--title)}
 
 main{padding:22px 20px 40px}
@@ -143,7 +143,7 @@ kbd{font:12px "Noto Sans Mono",monospace;padding:1px 5px;border:1px solid var(--
 .legal ul{margin:10px 0 0;padding-left:20px;font-size:14px}
 .legal li{margin-bottom:6px}
 
-footer{background:var(--navy);color:#DCE6F7;font-size:13px}
+footer{background:var(--navy);background-image:linear-gradient(135deg,#081F48 0%,#173C9F 100%);color:#DCE6F7;font-size:13px}
 footer .wrap{border-top:1px solid rgba(242,169,0,.55)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:16px 20px}
 footer .mark{font-weight:700;color:#fff}
