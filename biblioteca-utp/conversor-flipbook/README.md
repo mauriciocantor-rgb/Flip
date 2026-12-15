@@ -25,6 +25,7 @@ Herramienta interna de la Biblioteca e Información Científica (BIC) de la Univ
 conversor-flipbook/
 ├── index.html            ← solo estructura, CSP estricta
 ├── README.md
+├── descargas/            ← paquete ZIP de la v2.0 y portada (los mismos archivos del registro del Repositorio)
 └── assets/
     ├── css/styles.css    ← identidad BIC (navy/dorado, búho, ojos de fondo, Noto/Atkinson), modo oscuro
     └── js/
