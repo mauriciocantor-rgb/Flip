@@ -4,7 +4,7 @@
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   --navy:#003DA5; --navy-dark:#00204A; --gold:#F2A900; --gold-ink:#7A5200;
   --bg:#f3f5f9; --panel:#ffffff; --sunk:#eef2f8; --text:#15202e; --muted:#56667d; --border:#dbe2ec;
-  --m-info:#0E7C86; --m-plant:#6B4FB8; --m-cons:#003DA5; --m-faq:#B5620B; --m-ver:#17754A; --m-guia:#8A2C4F; --m-none:#8a97ab;
+  --m-info:#0B6C75; --m-plant:#6B4FB8; --m-cons:#003DA5; --m-faq:#9C5409; --m-ver:#17754A; --m-guia:#8A2C4F; --m-none:#6b778a;
   --tint:.12;
   --display:var(--fuente-titulos);
   --body:var(--fuente-texto);
@@ -12,11 +12,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1621; --panel:#17202e; --sunk:#121a26; --text:#eef1f6; --muted:#9aa8bd; --border:#2a3648; --gold-ink:#F2C35B;
-  --m-info:#4FC3CC; --m-plant:#A994F0; --m-cons:#8FB3F2; --m-faq:#F2A65A; --m-ver:#5FD39A; --m-guia:#E58AAE; --m-none:#6d7a8f;
+  --m-info:#4FC3CC; --m-plant:#A994F0; --m-cons:#8FB3F2; --m-faq:#F2A65A; --m-ver:#5FD39A; --m-guia:#E58AAE; --m-none:#8b98ad;
   --tint:.18; --shadow:0 6px 18px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1621; --panel:#17202e; --sunk:#121a26; --text:#eef1f6; --muted:#9aa8bd; --border:#2a3648; --gold-ink:#F2C35B;
-  --m-info:#4FC3CC; --m-plant:#A994F0; --m-cons:#8FB3F2; --m-faq:#F2A65A; --m-ver:#5FD39A; --m-guia:#E58AAE; --m-none:#6d7a8f;
+  --m-info:#4FC3CC; --m-plant:#A994F0; --m-cons:#8FB3F2; --m-faq:#F2A65A; --m-ver:#5FD39A; --m-guia:#E58AAE; --m-none:#8b98ad;
   --tint:.18; --shadow:0 6px 18px rgba(0,0,0,.35); color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -62,6 +62,9 @@ section>h2{font-size:1.25rem;margin:0 0 4px}
 .ribbon a:hover{filter:brightness(1.08)}
 .ribbon .rn{font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums}
 .ribbon .rt{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+/* En modo oscuro los colores de la cinta son claros: el texto pasa a oscuro para cumplir 4,5:1 */
+:root[data-theme="dark"] .ribbon a{color:#0f1621}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ribbon a{color:#0f1621}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 

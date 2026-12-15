@@ -4,7 +4,7 @@
 :root{
   --navy:#0B1B3D; --azul:#004B87; --oro:#F59E0B; --oro-claro:#FBBF24;
   --bg:#F8FAFC; --lienzo:#FFFFFF; --cuerpo:#F1F5F9; --card:#FFFFFF; --hundido:#F8FAFC;
-  --linea:#E2E8F0; --linea-punt:#CBD5E1; --tinta:#1E293B; --tinta-fuerte:#0F172A; --titulo:#0B1B3D; --mut:#64748B; --mut2:#94A3B8;
+  --etq:#475569; --linea:#E2E8F0; --linea-punt:#CBD5E1; --tinta:#1E293B; --tinta-fuerte:#0F172A; --titulo:#0B1B3D; --mut:#64748B; --mut2:#94A3B8;
   --oro-bg:#FEF3C7; --oro-fg:#B45309; --oro-bd:#FDE68A;
   --azul-bg:#DBEAFE; --azul-fg:#004B87; --azul-bd:#BFDBFE;
   --filete-navy:#0B1B3D;
@@ -13,13 +13,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0A1226; --lienzo:#0F1A33; --cuerpo:#0C1630; --card:#13213F; --hundido:#0F1B36;
-  --linea:#26375C; --linea-punt:#34476F; --tinta:#E6ECF7; --tinta-fuerte:#F3F6FC; --titulo:#F3F6FC; --mut:#A3B1CC; --mut2:#7F8FAE;
+  --etq:var(--mut); --linea:#26375C; --linea-punt:#34476F; --tinta:#E6ECF7; --tinta-fuerte:#F3F6FC; --titulo:#F3F6FC; --mut:#A3B1CC; --mut2:#7F8FAE;
   --oro-bg:#3A2A0A; --oro-fg:#F6C35B; --oro-bd:#5E4512;
   --azul-bg:#16305A; --azul-fg:#9CC4F2; --azul-bd:#24457A;
   --filete-navy:#5C86C9; --sombra:0 10px 25px -5px rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A1226; --lienzo:#0F1A33; --cuerpo:#0C1630; --card:#13213F; --hundido:#0F1B36;
-  --linea:#26375C; --linea-punt:#34476F; --tinta:#E6ECF7; --tinta-fuerte:#F3F6FC; --titulo:#F3F6FC; --mut:#A3B1CC; --mut2:#7F8FAE;
+  --etq:var(--mut); --linea:#26375C; --linea-punt:#34476F; --tinta:#E6ECF7; --tinta-fuerte:#F3F6FC; --titulo:#F3F6FC; --mut:#A3B1CC; --mut2:#7F8FAE;
   --oro-bg:#3A2A0A; --oro-fg:#F6C35B; --oro-bd:#5E4512;
   --azul-bg:#16305A; --azul-fg:#9CC4F2; --azul-bd:#24457A;
   --filete-navy:#5C86C9; --sombra:0 10px 25px -5px rgba(0,0,0,.45); color-scheme:dark}
@@ -101,14 +101,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .chip-oro{background:var(--oro-bg);color:var(--oro-fg)}
 .chip-azul{background:var(--azul-bg);color:var(--azul-fg)}
 .fila-val{font-size:.82rem;color:var(--tinta)}
-.tenue{color:var(--mut2)}
+.tenue{color:var(--mut)}
 .nota{display:flex;align-items:flex-start;gap:10px;background:var(--oro-bg);border:1px solid var(--oro-bd);border-radius:12px;padding:12px 16px;font-size:.82rem;color:var(--oro-fg)}
 .nota svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px}
 
 /* 4 */
 .maqueta{background:var(--hundido);border:1.5px dashed var(--linea-punt);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .maqueta-hoja{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--linea);border-radius:10px;padding:10px 12px}
-.maqueta-corto{font-size:.74rem;font-style:italic;color:var(--mut2);min-width:0}
+.maqueta-corto{font-size:.74rem;font-style:italic;color:var(--mut);min-width:0}
 .maqueta-num{flex:0 0 auto;font-size:.84rem;font-weight:700;color:var(--tinta-fuerte);background:var(--azul-bg);border:1px solid var(--azul-bd);border-radius:6px;padding:4px 10px}
 .maqueta>p{text-align:center;font-size:.78rem;color:var(--mut)}
 .maqueta strong{color:var(--tinta-fuerte)}
@@ -117,11 +117,11 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .nivel{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--hundido);border:1px solid var(--linea);border-left:4px solid;border-radius:12px;padding:14px 16px}
 .n1{border-left-color:var(--filete-navy)}
 .n2{border-left-color:var(--oro-claro)}
-.n3{border-left-color:var(--mut2)}
+.n3{border-left-color:var(--mut)}
 .nivel h3{font-family:var(--fuente-texto);font-size:.9rem;font-weight:700;color:var(--tinta-fuerte)}
 .nivel h3.cursiva{font-style:italic}
 .nivel p{font-size:.76rem;color:var(--mut);margin-top:2px}
-.n-etq{flex:0 0 auto;font-size:.68rem;font-weight:600;color:var(--mut);background:var(--linea);border-radius:5px;padding:3px 7px}
+.n-etq{flex:0 0 auto;font-size:.68rem;font-weight:600;color:var(--etq);background:var(--linea);border-radius:5px;padding:3px 7px}
 
 /* Portada */
 .portada{background:linear-gradient(135deg,#0B1B3D,#14305E);color:#fff;border-radius:22px;padding:26px}
