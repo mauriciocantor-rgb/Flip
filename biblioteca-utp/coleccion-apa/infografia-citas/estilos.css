@@ -46,7 +46,7 @@ code.rojo{color:var(--rojo)}
 
 /* Cabecera */
 .cabecera{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0B1B3D 0%,#004B87 100%);padding:36px 40px 40px}
-.marca-agua{position:absolute;right:-90px;top:-70px;width:360px;height:auto;opacity:.08;pointer-events:none}
+.marca-agua{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:340px;height:auto;opacity:.09;pointer-events:none} /* ojos del búho oficial: motivo común de las herramientas de la BIC */
 .cab-fila{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
 .cab-inst{display:flex;align-items:center;gap:14px;min-width:0}
 .logo{width:72px;height:auto;flex:0 0 auto}
