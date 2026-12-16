@@ -20,6 +20,7 @@ como Claude Artifacts:
 | Traductor Académico | [`traductor-academico/`](traductor-academico) | Traducción al inglés de títulos, resúmenes y tablas de contenido para el Repositorio Institucional, con palabras clave por tesauro disciplinar. Sin backend: usa Gemini con la cuenta institucional de Google Workspace (modo copiar y pegar). Lineamientos del CRIE. |
 | Laboratorio de Tensión Continua (provisional) | [`tension-continua/`](tension-continua) | Osciloscopio y multímetro para fuentes de corriente continua. Reservado para el proyecto de CC. Alojamiento provisional para pruebas. |
 | Conversor de PDF a Flipbook | [`conversor-flipbook/`](conversor-flipbook) | Convierte un PDF en flipbook con zoom detallado, búsqueda, miniaturas y descarga del PDF o del flipbook como un solo `.html`. Sin backend: todo se procesa en el navegador. |
+| Repositorio interno (versión preliminar) | [`repositorio-interno/`](repositorio-interno) | Portal del repositorio interno de la BIC organizado por las Tablas de Retención Documental (oficina 124000). Solo estructura: sin documentos ni servidor todavía; el servicio y los archivos irán en un servidor de la UTP. Lineamientos del CRIE. |
 
 > **Actualización (15 de octubre de 2026):** el Constructor de citas y el FAQ
 > APA 7 se movieron a [`coleccion-apa/`](coleccion-apa), junto con el
