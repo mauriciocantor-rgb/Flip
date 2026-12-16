@@ -1,0 +1,119 @@
+/* Repositorio interno · Sistema de Bibliotecas Jorge Roa Martínez (UTP) · estilos */
+:root{
+  --navy:#003DA5; --navy-dark:#00204A; --gold:#F2A900;
+  --bg:#f4f6fa; --panel:#ffffff; --text:#16202e; --muted:#4f5f75; --border:#dfe4ec; --field:#8796b0;
+  --ok:#17754A; --ok-bg:#E7F5EE; --err:#B42318; --err-bg:#FDECEA; --warn-bg:#FFF4D6; --warn:#6E4800;
+  --link:#003DA5; --sel:#E8EFFC;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0f1621; --panel:#17202e; --text:#eef1f6; --muted:#a9b6c9; --border:#2a3648; --field:#5b6d8a;
+    --ok:#5FD39A; --ok-bg:#12301F; --err:#FF8E82; --err-bg:#3A1512; --warn-bg:#33270A; --warn:#F2C35B; --link:#9DBBFF; --sel:#1f2d45 }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fuente-texto);line-height:1.5;font-size:1rem}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.saltar{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--gold);color:var(--navy-dark);font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none}
+.saltar:focus{top:12px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:16px}
+
+/* ---------- Encabezado institucional ---------- */
+header.band{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;padding-block:22px}
+header.band::after{content:"";position:absolute;z-index:-1;right:-40px;top:50%;width:340px;aspect-ratio:308/153;transform:translateY(-50%);
+  background:url(../comun/img/ojos-buho.svg) center/contain no-repeat;opacity:.09;pointer-events:none}
+@media (max-width:620px){header.band::after{right:50%;transform:translate(50%,-50%);width:280px;opacity:.07}}
+.head-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo-header{flex:0 0 auto;width:54px}
+.logo-header img{display:block;width:100%;height:auto}
+.head-text{min-width:0;flex:1 1 300px}
+.badge{display:inline-block;background:var(--gold);color:var(--navy-dark);font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:3px 10px;border-radius:20px;text-transform:uppercase;margin-bottom:8px}
+header h1{margin:0 0 4px;font-size:clamp(1.25rem,3.2vw,1.6rem);font-family:var(--fuente-titulos)}
+header p{margin:0;color:#dbe5f6;max-width:640px;font-size:.92rem}
+header .subline{margin-top:8px;font-size:.74rem;color:rgba(255,255,255,.72)}
+
+.aviso-preliminar{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--border);padding-block:10px;font-size:.9rem}
+
+/* ---------- Sesión y menú ---------- */
+.barra-sesion{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:16px}
+.sesion{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nota{font-size:.82rem;color:var(--muted);margin:0}
+.pestanas{margin-top:14px}
+.pestanas ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--border)}
+.pestanas button{appearance:none;cursor:pointer;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;
+  padding:10px 14px;min-height:44px;font-weight:600;color:var(--muted);border-radius:6px 6px 0 0}
+.pestanas button:hover{color:var(--text);background:var(--sel)}
+.pestanas button[aria-current="page"]{color:var(--text);border-bottom-color:var(--gold)}
+
+main{padding-block:20px 48px;outline:none}
+h2{font-family:var(--fuente-titulos);font-size:1.3rem;margin:0 0 6px}
+h3{font-family:var(--fuente-titulos);font-size:1.05rem;margin:0 0 8px}
+.ayuda{color:var(--muted);margin:0 0 16px;max-width:720px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+
+/* ---------- Inicio ---------- */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 18px}
+.cifra{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+.cifra .num{font-family:var(--fuente-titulos);font-size:1.7rem;font-weight:700}
+.cifra .lbl{color:var(--muted);font-size:.86rem}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tarjeta{display:flex;flex-direction:column;gap:8px;margin:0}
+.tarjeta p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.tarjeta .btn{align-self:flex-start}
+
+/* ---------- Explorador ---------- */
+.explorador{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:16px;align-items:start}
+@media (max-width:760px){.explorador{grid-template-columns:1fr}}
+.arbol{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px}
+.arbol details{border-bottom:1px solid var(--border)}
+.arbol details:last-child{border-bottom:0}
+.arbol summary{cursor:pointer;padding:10px 8px;min-height:44px;display:flex;align-items:center;font-weight:700;font-family:var(--fuente-mono);font-size:.92rem}
+.arbol ul{list-style:none;margin:0 0 8px;padding:0}
+.arbol li button{appearance:none;cursor:pointer;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;min-height:44px;display:flex;flex-direction:column}
+.arbol li button:hover{background:var(--sel)}
+.arbol li button[aria-pressed="true"]{background:var(--sel);box-shadow:inset 3px 0 0 var(--gold)}
+.arbol .cod{font-family:var(--fuente-mono);font-size:.8rem;color:var(--muted)}
+.panel-serie{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;min-height:220px}
+.panel-serie .cod{font-family:var(--fuente-mono);color:var(--muted)}
+.vacio{text-align:center;padding:24px 8px;color:var(--muted)}
+.vacio-tit{font-weight:700;color:var(--text);margin:0 0 4px}
+
+/* ---------- Formularios ---------- */
+.formulario{display:flex;flex-direction:column;gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;min-width:0}
+label.f.ancho{grid-column:1/-1}
+label.f input,label.f select{width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--field);background:var(--panel);color:var(--text);font-weight:400}
+label.f input:disabled{opacity:.6}
+label.f.compacto{flex-direction:row;align-items:center;gap:8px}
+label.f.compacto select{width:auto}
+label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--err-bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;min-height:44px}
+.btn:hover{background:#0A4FC7}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--link);border-color:var(--link)}
+.nombre-propuesto{display:flex;flex-direction:column;gap:4px;background:var(--bg);border:1px dashed var(--field);border-radius:8px;padding:10px 12px}
+.nombre-propuesto .lbl{font-size:.82rem;color:var(--muted);font-weight:600}
+.nombre-propuesto code{font-family:var(--fuente-mono);font-size:.9rem;overflow-wrap:anywhere}
+.msg{margin:0;font-size:.92rem}
+.msg.ok{color:var(--ok)}
+.msg.err{color:var(--err)}
+.resultados p{margin:0;color:var(--muted)}
+
+/* ---------- Tablas ---------- */
+.tabla-wrap{overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla th,.tabla td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+.tabla th{font-family:var(--fuente-titulos);background:var(--bg)}
+.tabla td.si{color:var(--ok);font-weight:700}
+.tabla td.no{color:var(--muted)}
+.celda-vacia{text-align:center;color:var(--muted);padding:22px}
+.lista{margin:0;padding-left:20px}
+.lista li{margin-bottom:6px}
+
+/* ---------- Pie ---------- */
+.pie{border-top:1px solid var(--border);padding-block:18px 32px;color:var(--muted);font-size:.84rem}
+.pie p{margin:0 0 6px}
+.pie .version{color:var(--text)}
