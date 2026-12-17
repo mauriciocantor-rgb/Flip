@@ -6,7 +6,7 @@
    de la oficina 124000 (consulta del 16 de diciembre de 2026). Los nombres de los grupos
    (01 a 07) están pendientes de confirmar con la TRD vigente. */
 window.RI_ESTRUCTURA = {
-  version: "0.4.0-prueba",
+  version: "0.5.0-prueba",
   fecha: "16/12/2026",
   contacto: "biblioteca@utp.edu.co",
   dominio: "utp.edu.co",
@@ -81,12 +81,15 @@ window.RI_ESTRUCTURA = {
     ["Huella de seguridad", "Código que demuestra que el archivo no se alteró.", "El sistema"]
   ],
 
-  /* Versión de prueba: administradores reconocidos por la huella SHA-256 de su correo
-     institucional (el correo no se publica en texto). Cualquier otro correo @utp.edu.co
-     entra con el perfil «Equipo de la biblioteca». En la versión real, los perfiles los
-     asigna el servidor. */
-  administradoresPrueba: ["1f6f0f06b122e88adbcf2eda6a43044ed20b74bc6748175834372a2734839d02"],
-  perfilPorDefecto: "lector",
+  /* Versión de prueba: solo entran los correos de esta lista. Cada correo se guarda como
+     su huella SHA-256 (no se publica en texto). «acceso» son las carpetas que puede abrir
+     ("*" = todas). En la versión real, el servidor de la UTP confirma la identidad con el
+     inicio de sesión institucional y decide perfiles y carpetas. */
+  usuariosPrueba: [
+    { huella: "1f6f0f06b122e88adbcf2eda6a43044ed20b74bc6748175834372a2734839d02", nombre: "Mauricio", rol: "admin", acceso: "*" },
+    { huella: "b8a47624d12fe5a18270d4bdf1adb67888ca9a5947bac05e2e12066f2e3c6d5e", nombre: "Richard", rol: "lector",
+      acceso: ["124000.03.03", "124000.06.01", "124000.03.02", "124000.06.03"] }
+  ],
 
   /* SIMULACIÓN para la vista previa: carpetas autorizadas por perfil. En la versión real
      las asigna el administrador persona por persona y las comprueba el servidor. */
