@@ -3,7 +3,7 @@
 Portal del repositorio interno de la Biblioteca e Información Científica (BIC), organizado según las Tablas de Retención Documental de la oficina 124000. Reemplazará la carpeta de Google Drive «Repositorio interno Sistema de Bibliotecas Jorge Roa Martínez».
 
 - **Herramienta (versión preliminar):** `https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/repositorio-interno/`
-- **Estado:** versión 0.3.1-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
+- **Estado:** versión 0.4.0-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
 
 ## Cómo funciona (versión de prueba 0.3)
 
@@ -31,7 +31,7 @@ En la vista previa, el acceso por carpeta se simula según el perfil elegido. En
 |---|---|
 | `index.html` | Estructura de la página: Inicio, Explorar por TRD, Buscar, Cargar documento, Ficha, Bitácora, Reportes y Administración |
 | `estilos.css` | Identidad visual BIC (navy, dorado, búho oficial y ojos del búho de fondo), banner, botones circulares, animación de acceso no permitido (respeta «reducir movimiento»), modo claro y oscuro |
-| `img/banner-biblioteca.jpg` | Foto original de una sala de la Biblioteca Jorge Roa Martínez (carpeta «Fotos ruta virtual Roa», IMG_0088), recortada a 1800 × 665, sin metadatos EXIF; se retiró de la imagen a la persona que pasaba a lo lejos |
+| `img/banner-sala-1.jpg` a `img/banner-sala-4.jpg` | Fotos originales de cuatro salas de la Biblioteca Jorge Roa Martínez (carpeta «Fotos ruta virtual Roa»: IMG_0088, IMG_0084, IMG_0100, IMG_0087), recortadas a 1800 × 665, sin metadatos EXIF y sin personas reconocibles; se muestran en un carrusel con pausa (WCAG 2.2.2) que no se mueve si el usuario pidió reducir el movimiento |
 | `app.js` | Inicio de sesión, navegación, acceso por carpeta, vista previa por perfil y revisión de la ficha. Sin red ni almacenamiento |
 | `datos-estructura.js` | 18 carpetas del Drive con descripción sencilla, 8 equipos, quién puede ver cada documento, datos de la ficha, perfiles y acceso simulado |
 
