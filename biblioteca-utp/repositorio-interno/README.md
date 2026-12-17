@@ -31,7 +31,7 @@ En la vista previa, el acceso por carpeta se simula según el perfil elegido. En
 |---|---|
 | `index.html` | Estructura de la página: Inicio, Explorar por TRD, Buscar, Cargar documento, Ficha, Bitácora, Reportes y Administración |
 | `estilos.css` | Identidad visual BIC (navy, dorado, búho oficial y ojos del búho de fondo), banner, botones circulares, animación de acceso no permitido (respeta «reducir movimiento»), modo claro y oscuro |
-| `img/banner-biblioteca.jpg` | Foto original de una sala de la Biblioteca Jorge Roa Martínez (carpeta «Fotos ruta virtual Roa», IMG_0088), recortada a 1800 × 665, sin metadatos EXIF; la persona que pasa a lo lejos está difuminada |
+| `img/banner-biblioteca.jpg` | Foto original de una sala de la Biblioteca Jorge Roa Martínez (carpeta «Fotos ruta virtual Roa», IMG_0088), recortada a 1800 × 665, sin metadatos EXIF; se retiró de la imagen a la persona que pasaba a lo lejos |
 | `app.js` | Inicio de sesión, navegación, acceso por carpeta, vista previa por perfil y revisión de la ficha. Sin red ni almacenamiento |
 | `datos-estructura.js` | 18 carpetas del Drive con descripción sencilla, 8 equipos, quién puede ver cada documento, datos de la ficha, perfiles y acceso simulado |
 
