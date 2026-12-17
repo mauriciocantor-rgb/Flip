@@ -39,8 +39,9 @@
   var dDen = $("dlgDenegado");
   function abrirModal(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
   function cerrarModal(d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+  var accesoActual = [];
   function puedeVer(cod) {
-    var a = E.accesoSimulado[rolActual.id];
+    var a = accesoActual;
     return a === "*" || (a || []).indexOf(cod) >= 0;
   }
   function conAcceso(cod, nombre, abrir) {
@@ -54,8 +55,6 @@
 
   /* ---------- Inicio de sesión ---------- */
   $("sContacto").textContent = E.contacto;
-  opciones($("verComo"), E.roles.map(function (r) { return [r.id, r.nombre]; }));
-  $("verComo").value = E.perfilPorDefecto;
 
   function privado(ver) {
     document.querySelectorAll("[data-privado]").forEach(function (n) { n.hidden = !ver; });
@@ -79,11 +78,16 @@
       return;
     }
     huella(correo).then(function (h) {
-      var esAdmin = E.administradoresPrueba.indexOf(h) >= 0;
-      var elegido = $("verComo").value;
-      rolActual = E.roles.filter(function (r) { return r.id === (esAdmin ? "admin" : elegido); })[0];
-      var nombre = correo.split("@")[0].split(/[._-]/)[0];
-      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      var u = E.usuariosPrueba.filter(function (x) { return x.huella === h; })[0];
+      if (!u) {
+        $("sCorreo").setAttribute("aria-invalid", "true");
+        $("sError").textContent = "Tu correo no tiene acceso al repositorio interno. Solicita el acceso al administrador del repositorio.";
+        $("sCorreo").focus();
+        return;
+      }
+      rolActual = E.roles.filter(function (r) { return r.id === u.rol; })[0];
+      accesoActual = u.acceso;
+      var nombre = u.nombre;
       $("saludo").textContent = "Hola, " + nombre;
       $("perfil").textContent = "Perfil: " + rolActual.nombre;
       if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
