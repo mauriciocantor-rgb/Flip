@@ -243,9 +243,9 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 .diapo{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
 .diapo.activa{opacity:1}
 .diapo-1{background-image:url(img/banner-sala-1.jpg)}
-.diapo-2{background-image:url(img/banner-sala-2.jpg)}
-.diapo-3{background-image:url(img/banner-sala-3.jpg)}
-.diapo-4{background-image:url(img/banner-sala-4.jpg)}
+.diapo-2.cargada{background-image:url(img/banner-sala-2.jpg)}
+.diapo-3.cargada{background-image:url(img/banner-sala-3.jpg)}
+.diapo-4.cargada{background-image:url(img/banner-sala-4.jpg)}
 .carrusel-controles{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:1}
 .carrusel-pausa{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,20,48,.55);color:#fff;font-size:.8rem;cursor:pointer}
 .carrusel-puntos{display:flex}
