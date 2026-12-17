@@ -223,7 +223,7 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 .candado .boca{transform-box:fill-box;transform-origin:50% 0;animation:boca .22s ease-in-out infinite alternate}
 .candado .lagrima{animation:lagrima 1.2s ease-in infinite}
 .candado .lagrima.l2{animation-delay:.6s}
-.candado .mano{transform-box:fill-box;transform-origin:50% 100%;animation:dedo .38s ease-in-out infinite alternate}
+.candado .mano{transform-box:fill-box;transform-origin:40% 100%;animation:dedo .38s ease-in-out infinite alternate}
 .ja{position:absolute;font-family:var(--fuente-titulos);font-weight:700;color:var(--navy);font-size:1rem;opacity:0;animation:ja 1.8s ease-out infinite}
 .ja1{left:0;top:30%}
 .ja2{left:30%;top:-4%;animation-delay:.6s}
@@ -233,7 +233,7 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 @keyframes salto{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 @keyframes boca{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 @keyframes lagrima{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
-@keyframes dedo{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes dedo{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @keyframes ja{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){
   .candado .cuerpo,.candado .arco,.candado .boca,.candado .lagrima,.candado .mano{animation:none}
