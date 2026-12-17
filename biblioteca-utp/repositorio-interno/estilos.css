@@ -188,7 +188,7 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 .banner-barra-in{display:flex;align-items:center;gap:12px;padding-block:8px;font-size:.84rem;color:#dbe5f6}
 .banner-barra img{flex:0 0 auto}
 .banner-foto{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(200px,32vw,300px);display:flex;align-items:flex-end;
-  background:#1d4f55 url(img/banner-biblioteca.svg) center/cover no-repeat}
+  background:#1d4f55 url(img/banner-biblioteca.jpg) center 40%/cover no-repeat}
 .banner-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,20,48,.88) 0%,rgba(0,20,48,.45) 45%,rgba(0,20,48,.05) 80%)}
 .banner-foto::after{content:"";position:absolute;z-index:-1;right:-30px;top:18px;width:260px;aspect-ratio:308/153;background:url(../comun/img/ojos-buho.svg) center/contain no-repeat;opacity:.12}
 .banner-texto{padding-block:22px}
