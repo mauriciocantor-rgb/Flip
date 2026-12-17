@@ -3,7 +3,16 @@
 Portal del repositorio interno de la Biblioteca e Información Científica (BIC), organizado según las Tablas de Retención Documental de la oficina 124000. Reemplazará la carpeta de Google Drive «Repositorio interno Sistema de Bibliotecas Jorge Roa Martínez».
 
 - **Herramienta (versión preliminar):** `https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/repositorio-interno/`
-- **Estado:** versión 0.1.0-preliminar (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
+- **Estado:** versión 0.2.0-preliminar (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
+
+## Cómo funciona (versión 0.2)
+
+1. **Cuadro de inicio de sesión** al abrir la página: correo @utp.edu.co (en la versión real se confirma con la cuenta de Google de la UTP). Nada del contenido se ve antes de entrar.
+2. **Portada** con banner al estilo del sitio de la biblioteca, botones circulares de acceso rápido y las **tarjetas de los 8 equipos de trabajo**, más las otras carpetas.
+3. **Acceso por carpeta:** entrar con el correo solo abre la portada. Si alguien abre un equipo al que no está autorizado, aparece una figura animada (un candado que se ríe y una mano que dice «no») con la nota «Acceso no permitido. Solicita el acceso al administrador del repositorio».
+4. Lenguaje sencillo para cualquier usuario; los datos de gestión documental (retención y disposición final) quedan en «opciones avanzadas» y los calcula el sistema.
+
+En la vista previa, el acceso por carpeta se simula según el perfil elegido. En la versión real lo decide el servidor: ocultar algo en la interfaz no es seguridad. Los integrantes de cada equipo no se publican en esta página; vendrán del servidor.
 
 ## Arquitectura prevista
 
@@ -20,9 +29,10 @@ Portal del repositorio interno de la Biblioteca e Información Científica (BIC)
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Estructura de la página: Inicio, Explorar por TRD, Buscar, Cargar documento, Ficha, Bitácora, Reportes y Administración |
-| `estilos.css` | Identidad visual BIC (navy, dorado, búho oficial y ojos del búho de fondo), modo claro y oscuro |
-| `app.js` | Navegación, vista previa por rol, validación de la ficha. Sin red ni almacenamiento |
-| `datos-estructura.js` | Cuadro de clasificación (18 subseries del Drive), niveles de acceso, campos de la ficha y roles |
+| `estilos.css` | Identidad visual BIC (navy, dorado, búho oficial y ojos del búho de fondo), banner, botones circulares, animación de acceso no permitido (respeta «reducir movimiento»), modo claro y oscuro |
+| `img/banner-biblioteca.svg` | Ilustración original de estanterías para el banner; se puede reemplazar por la foto oficial de la biblioteca |
+| `app.js` | Inicio de sesión, navegación, acceso por carpeta, vista previa por perfil y revisión de la ficha. Sin red ni almacenamiento |
+| `datos-estructura.js` | 18 carpetas del Drive con descripción sencilla, 8 equipos, quién puede ver cada documento, datos de la ficha, perfiles y acceso simulado |
 
 Reutiliza `../comun/` (fuentes Noto Sans, Atkinson Hyperlegible y Noto Sans Mono, búho oficial) y los tipos documentales de `../renombrador/datos-trd.js`.
 
@@ -39,9 +49,9 @@ Código de inserción:
 <iframe src="https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/repositorio-interno/" title="Repositorio interno · BIC UTP" width="100%" height="900" loading="lazy" style="border:0"></iframe>
 ```
 
-## Pruebas (16/12/2026)
+## Pruebas (16/12/2026, versión 0.2)
 
-26 de 26 pruebas correctas en Chromium (Playwright): carga sin errores de consola ni CSP, ninguna petición externa, fuentes del CRIE cargadas, las ocho vistas, explorador, validación de la ficha, vista previa por rol, navegación con teclado, sin almacenamiento, axe-core WCAG 2.2 AA sin violaciones en modo claro y oscuro, y sin desplazamiento horizontal a 360 px.
+43 de 43 pruebas correctas en Chromium (Playwright): carga sin errores de consola ni CSP, ninguna petición externa, fuentes del CRIE, cuadro de sesión al entrar (foco en el correo, Escape no lo salta, rechaza correos que no son de la UTP), contenido oculto antes de entrar, 8 tarjetas de equipos, botones circulares por perfil, acceso no permitido con la figura animada, subir desde un equipo con su carpeta preseleccionada, revisión de la ficha, cerrar sesión, sin almacenamiento, axe-core WCAG 2.2 AA sin violaciones (modo claro y oscuro, incluidos los cuadros de diálogo) y sin desplazamiento horizontal a 360 px.
 
 ## Pendiente
 
@@ -49,3 +59,4 @@ Código de inserción:
 - Confirmar los nombres de los grupos 124000.01 a 124000.07 con la TRD vigente.
 - Definir usuarios, roles y series asignadas.
 - Conectar el renombrador al formulario de carga.
+- Confirmar las descripciones de las carpetas (son una propuesta) y reemplazar la ilustración del banner por la foto oficial si se desea.
