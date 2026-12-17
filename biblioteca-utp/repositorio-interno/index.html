@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <title>Repositorio interno · Sistema de Bibliotecas Jorge Roa Martínez (UTP)</title>
-<meta name="description" content="Portal del repositorio interno de la Biblioteca e Información Científica (BIC) de la UTP, organizado según las Tablas de Retención Documental. Versión preliminar: solo estructura.">
+<meta name="description" content="Repositorio interno de la Biblioteca e Información Científica (BIC) de la UTP: guarde, encuentre y comparta los documentos de la biblioteca. Versión preliminar.">
 <meta name="author" content="Biblioteca e Información Científica (BIC) · Universidad Tecnológica de Pereira">
 <link rel="icon" href="../comun/img/logo-bic-utp.svg" type="image/svg+xml">
 <link rel="preload" href="../comun/fonts/noto-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,196 +23,325 @@
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="band">
-  <div class="wrap head-row">
-    <div class="logo-header"><img src="../comun/img/logo-bic-utp.svg" alt="Búho de la Biblioteca Jorge Roa Martínez, Universidad Tecnológica de Pereira" width="54" height="52"></div>
-    <div class="head-text">
-      <span class="badge">Repositorio interno · BIC</span>
-      <h1>Repositorio interno del Sistema de Bibliotecas</h1>
-      <p>Documentos de gestión de la Biblioteca e Información Científica, organizados según las Tablas de Retención Documental de la oficina 124000.</p>
-      <p class="subline">Herramienta interna · Biblioteca e Información Científica (BIC) · Universidad Tecnológica de Pereira</p>
+<!-- Cuadro de inicio de sesión -->
+<dialog id="dlgSesion" class="dialogo" aria-labelledby="dlgTitulo" aria-describedby="dlgTexto">
+  <form id="formSesion" class="dialogo-cuerpo" novalidate>
+    <div class="dialogo-cabeza">
+      <img src="../comun/img/logo-bic-utp.svg" alt="" width="64" height="62">
+      <div>
+        <p class="dialogo-marca">Biblioteca Jorge Roa Martínez · UTP</p>
+        <h2 id="dlgTitulo">Repositorio interno</h2>
+      </div>
+    </div>
+    <p id="dlgTexto">Aquí se guardan y se consultan los documentos de la biblioteca. Entra con tu correo de la universidad.</p>
+    <label class="f" for="sCorreo">Correo institucional
+      <input id="sCorreo" type="email" autocomplete="username" inputmode="email" placeholder="nombre.apellido@utp.edu.co" aria-describedby="sAyuda sError" required>
+    </label>
+    <p id="sAyuda" class="nota">Usa el mismo correo con el que entras a tu cuenta de la UTP. Después te pediremos confirmar con Google, como en el correo institucional.</p>
+    <p id="sError" class="msg err" role="alert"></p>
+    <button type="submit" class="btn btn-grande">Continuar</button>
+
+    <details class="previa">
+      <summary>Solo para revisar la versión preliminar</summary>
+      <label class="f" for="verComo">Ver el repositorio como
+        <select id="verComo"></select>
+      </label>
+      <p class="nota">Cada perfil ve opciones distintas. En esta versión tu correo no se envía a ningún lugar ni se guarda.</p>
+    </details>
+
+    <p class="dialogo-pie">¿No puedes entrar? Escribe a <span id="sContacto"></span>.</p>
+  </form>
+</dialog>
+
+
+<!-- Acceso no permitido -->
+<dialog id="dlgDenegado" class="dialogo dialogo-burla" aria-labelledby="dTitulo" aria-describedby="dTexto">
+  <div class="dialogo-cuerpo">
+    <div class="burla" aria-hidden="true">
+      <span class="ja ja1">¡Ja!</span><span class="ja ja2">¡Ja, ja!</span><span class="ja ja3">¡No, no!</span>
+      <svg class="candado" viewBox="0 0 300 220" focusable="false">
+        <path class="arco" d="M55 100V70a45 45 0 0 1 90 0v30" fill="none" stroke="#8a97ab" stroke-width="16" stroke-linecap="round"/>
+        <g class="cuerpo">
+          <rect x="30" y="95" width="140" height="115" rx="22" fill="#F2A900"/>
+          <rect x="30" y="95" width="140" height="22" rx="11" fill="#ffc533"/>
+          <path d="M62 140q14-14 28 0" fill="none" stroke="#00204A" stroke-width="7" stroke-linecap="round"/>
+          <path d="M110 140q14-14 28 0" fill="none" stroke="#00204A" stroke-width="7" stroke-linecap="round"/>
+          <path class="lagrima" d="M58 150q-6 10 0 14q6-4 0-14z" fill="#6EC1FF"/>
+          <path class="lagrima l2" d="M142 150q-6 10 0 14q6-4 0-14z" fill="#6EC1FF"/>
+          <g class="boca"><path d="M68 160h64q0 34-32 34t-32-34z" fill="#00204A"/><path d="M84 182q16-10 32 0q-4 10-16 10t-16-10z" fill="#E4572E"/></g>
+          <circle cx="50" cy="168" r="8" fill="#ff8a65" opacity=".55"/><circle cx="150" cy="168" r="8" fill="#ff8a65" opacity=".55"/>
+        </g>
+        <g class="mano">
+          <rect x="226" y="176" width="40" height="22" rx="6" fill="#003DA5"/>
+          <rect x="222" y="118" width="48" height="62" rx="20" fill="#ffffff" stroke="#00204A" stroke-width="5"/>
+          <rect x="236" y="56" width="20" height="74" rx="10" fill="#ffffff" stroke="#00204A" stroke-width="5"/>
+          <path d="M226 136h20M226 152h20" stroke="#00204A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M218 150q-12-4-10 14q2 12 16 10" fill="#ffffff" stroke="#00204A" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <h2 id="dTitulo">Acceso no permitido</h2>
+    <p id="dTexto">No tienes permiso para entrar a <strong id="dCarpeta"></strong>. Solicita el acceso al administrador del repositorio.</p>
+    <div class="btns centro">
+      <button type="button" class="btn" id="dCerrar">Volver a los equipos</button>
+    </div>
+  </div>
+</dialog>
+
+<header class="banner">
+  <div class="banner-barra">
+    <div class="wrap banner-barra-in">
+      <img src="../comun/img/logo-bic-utp.svg" alt="Búho de la Biblioteca Jorge Roa Martínez, Universidad Tecnológica de Pereira" width="46" height="44">
+      <span>Sistema de Bibliotecas Jorge Roa Martínez · Universidad Tecnológica de Pereira</span>
+    </div>
+  </div>
+  <div class="banner-foto" role="img" aria-label="Ilustración de estanterías de la biblioteca">
+    <div class="wrap banner-texto">
+      <span class="badge">Herramienta interna · BIC</span>
+      <h1>Repositorio interno</h1>
+      <p>Guarda, encuentra y comparte los documentos de la biblioteca en un solo lugar.</p>
     </div>
   </div>
 </header>
 
 <div class="aviso-preliminar" role="note">
-  <div class="wrap">
-    <strong>Versión preliminar · solo estructura.</strong>
-    Todavía no tiene documentos ni conexión al servidor de la UTP. Los botones que necesitan el servidor aparecen desactivados.
+  <div class="wrap"><strong>Versión preliminar.</strong> Todavía no hay documentos. Puedes recorrer las opciones para ver cómo funcionará.</div>
+</div>
+
+<div class="wrap barra-sesion" data-privado hidden>
+  <p class="saludo" id="saludo">Hola</p>
+  <div class="sesion-acciones">
+    <span class="perfil" id="perfil"></span>
+    <button type="button" class="btn alt btn-sm" id="btnSalir">Cerrar sesión</button>
   </div>
 </div>
 
-<div class="wrap barra-sesion">
-  <div class="sesion">
-    <button type="button" class="btn" id="btnSesion" disabled aria-describedby="sesionNota">Iniciar sesión con cuenta @utp.edu.co</button>
-    <span id="sesionNota" class="nota">Se activa cuando el CRIE habilite el servidor.</span>
-  </div>
-  <label class="f compacto" for="verComo">Vista previa como
-    <select id="verComo"></select>
-  </label>
-</div>
-
-<nav class="wrap pestanas" aria-label="Secciones del repositorio">
+<nav class="wrap pestanas" aria-label="Menú del repositorio" data-privado hidden>
   <ul id="menu" role="list">
-    <li><button type="button" data-vista="inicio">Inicio</button></li>
-    <li><button type="button" data-vista="explorar">Explorar por TRD</button></li>
+    <li><button type="button" data-vista="inicio">Equipos</button></li>
     <li><button type="button" data-vista="buscar">Buscar</button></li>
-    <li><button type="button" data-vista="cargar" data-permiso="cargar">Cargar documento</button></li>
-    <li><button type="button" data-vista="ficha">Ficha del documento</button></li>
-    <li><button type="button" data-vista="bitacora" data-permiso="bitacora">Bitácora</button></li>
-    <li><button type="button" data-vista="reportes" data-permiso="reportes">Reportes</button></li>
-    <li><button type="button" data-vista="admin" data-permiso="administrar">Administración</button></li>
+    <li><button type="button" data-vista="carpetas">Todas las carpetas</button></li>
+    <li><button type="button" data-vista="subir" data-permiso="cargar">Subir documento</button></li>
+    <li><button type="button" data-vista="historial" data-permiso="bitacora">Historial</button></li>
+    <li><button type="button" data-vista="informes" data-permiso="reportes">Informes</button></li>
+    <li><button type="button" data-vista="config" data-permiso="administrar">Configuración</button></li>
+    <li><button type="button" data-vista="ayuda">Ayuda</button></li>
   </ul>
 </nav>
 
-<main id="contenido" class="wrap" tabindex="-1">
+<main id="contenido" class="wrap" tabindex="-1" data-privado hidden>
   <p id="estado" class="sr-only" role="status" aria-live="polite"></p>
 
   <!-- Inicio -->
   <section class="vista" id="v-inicio" aria-labelledby="t-inicio">
-    <h2 id="t-inicio">Inicio</h2>
-    <div class="cifras">
-      <div class="cifra"><span class="num" id="cSeries">0</span><span class="lbl">subseries del cuadro</span></div>
-      <div class="cifra"><span class="num">0</span><span class="lbl">documentos cargados</span></div>
-      <div class="cifra"><span class="num">0</span><span class="lbl">usuarios activos</span></div>
-      <div class="cifra"><span class="num">—</span><span class="lbl">última carga</span></div>
-    </div>
-    <div class="tarjetas" id="tarjetasInicio"></div>
+    <form class="buscador-inicio" id="formInicio" role="search" novalidate>
+      <label class="sr-only" for="iTexto">Buscar un documento en todo el repositorio</label>
+      <input id="iTexto" type="search" placeholder="Busca en todo el repositorio, por ejemplo: acta de reunión" autocomplete="off">
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+    <nav class="circulos" aria-label="Accesos rápidos">
+      <button type="button" class="circulo" data-ir="buscar"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 28l11 11" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="circulo-txt">Buscar</span></button>
+      <button type="button" class="circulo" data-ir="carpetas"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 14a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="currentColor"/></svg></span><span class="circulo-txt">Carpetas</span></button>
+      <button type="button" class="circulo" data-ir="subir" data-permiso="cargar"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 34V12M14 21l10-10 10 10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 34v4h28v-4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="circulo-txt">Subir documento</span></button>
+      <button type="button" class="circulo" data-ir="historial" data-permiso="bitacora"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 15v10l7 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span class="circulo-txt">Historial</span></button>
+      <button type="button" class="circulo" data-ir="informes" data-permiso="reportes"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 38V24M20 38V14M30 38V20M40 38V10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="circulo-txt">Informes</span></button>
+      <button type="button" class="circulo" data-ir="ayuda"><span class="circulo-ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.6.9-2.5 2-2.5 3.6V29" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.6" fill="currentColor"/></svg></span><span class="circulo-txt">Ayuda</span></button>
+    </nav>
+    <h2 id="t-inicio">Equipos de trabajo</h2>
+    <p class="ayuda">Cada equipo tiene su espacio. Solo entran las personas que autorizó el administrador.</p>
+    <div class="tarjetas-equipo" id="tarjetasEquipos"></div>
+    <h2 class="sep-tit">Otras carpetas de la biblioteca</h2>
+    <p class="ayuda">Documentos generales que no pertenecen a un solo equipo.</p>
+    <div class="carpetas" id="otrasCarpetas"></div>
   </section>
 
-  <!-- Explorar -->
-  <section class="vista" id="v-explorar" aria-labelledby="t-explorar" hidden>
-    <h2 id="t-explorar">Explorar por TRD</h2>
-    <p class="ayuda">Elige una subserie para ver sus documentos. El cuadro sigue la codificación del repositorio interno (oficina 124000).</p>
-    <div class="explorador">
-      <div class="arbol" id="arbol"></div>
-      <div class="panel-serie" id="panelSerie">
+  <!-- Espacio de un equipo -->
+  <section class="vista" id="v-equipo" aria-labelledby="t-equipo" hidden>
+    <button type="button" class="btn-volver" id="btnVolver">← Volver a los equipos</button>
+    <div class="equipo-cabeza">
+      <span class="icono-grande" id="eIcono" aria-hidden="true"></span>
+      <div>
+        <h2 id="t-equipo"></h2>
+        <p class="nota" id="eCodigo"></p>
+      </div>
+    </div>
+    <div class="equipo-grid">
+      <div class="card">
+        <h3>Documentos del equipo</h3>
         <div class="vacio">
-          <p class="vacio-tit">Ninguna subserie seleccionada</p>
-          <p>Elige una subserie del cuadro para ver sus documentos.</p>
+          <p class="vacio-tit">Esta carpeta todavía está vacía.</p>
+          <p>Los documentos llegarán cuando se pasen desde el Drive.</p>
         </div>
+        <div class="btns">
+          <button type="button" class="btn" id="eSubir" data-permiso="cargar">Subir un documento aquí</button>
+          <button type="button" class="btn alt" id="eBuscar">Buscar en este equipo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Integrantes</h3>
+        <p>La lista de integrantes y la persona representante se cargarán desde el servidor de la universidad, con la sesión institucional.</p>
+        <p class="nota">Por protección de datos personales, los nombres no se guardan en esta página.</p>
       </div>
     </div>
   </section>
 
   <!-- Buscar -->
   <section class="vista" id="v-buscar" aria-labelledby="t-buscar" hidden>
-    <h2 id="t-buscar">Buscar</h2>
-    <form class="card formulario" id="formBuscar" novalidate>
-      <label class="f ancho" for="bTexto">Texto (título, palabras clave o contenido)
-        <input id="bTexto" type="search" autocomplete="off">
+    <h2 id="t-buscar">Buscar un documento</h2>
+    <form class="card formulario" id="formBuscar" role="search" novalidate>
+      <label class="f ancho" for="bTexto">¿Qué buscas?
+        <input id="bTexto" type="search" placeholder="Palabras del nombre o del contenido" autocomplete="off">
       </label>
-      <div class="g2">
-        <label class="f" for="bSerie">Subserie TRD<select id="bSerie"></select></label>
-        <label class="f" for="bTipo">Tipo documental<select id="bTipo"></select></label>
-        <label class="f" for="bDesde">Fecha desde<input id="bDesde" type="date"></label>
-        <label class="f" for="bHasta">Fecha hasta<input id="bHasta" type="date"></label>
-        <label class="f" for="bNivel">Nivel de acceso<select id="bNivel"></select></label>
-        <label class="f" for="bDep">Dependencia o autor<input id="bDep" type="text" autocomplete="off"></label>
-      </div>
-      <div class="btns"><button type="submit" class="btn">Buscar</button><button type="reset" class="btn alt">Limpiar</button></div>
+      <details class="mas-opciones">
+        <summary>Más opciones de búsqueda</summary>
+        <div class="g2">
+          <label class="f" for="bSerie">Carpeta<select id="bSerie"></select></label>
+          <label class="f" for="bTipo">Tipo de documento<select id="bTipo"></select></label>
+          <label class="f" for="bDesde">Desde<input id="bDesde" type="date"></label>
+          <label class="f" for="bHasta">Hasta<input id="bHasta" type="date"></label>
+          <label class="f" for="bNivel">Quién puede verlo<select id="bNivel"></select></label>
+          <label class="f" for="bDep">Quién lo produjo<input id="bDep" type="text" autocomplete="off"></label>
+        </div>
+      </details>
+      <div class="btns"><button type="submit" class="btn">Buscar</button><button type="reset" class="btn alt">Borrar</button></div>
     </form>
     <div class="card resultados" id="resBuscar">
-      <h3>Resultados</h3>
-      <p class="vacio-tit">Aún no hay documentos cargados.</p>
-      <p>Los resultados aparecerán aquí después de la migración del Drive.</p>
+      <p class="vacio-tit">Todavía no hay documentos.</p>
+      <p>Cuando se pasen los documentos desde el Drive, los resultados aparecerán aquí.</p>
     </div>
   </section>
 
-  <!-- Cargar -->
-  <section class="vista" id="v-cargar" aria-labelledby="t-cargar" hidden>
-    <h2 id="t-cargar">Cargar documento</h2>
-    <p class="ayuda">El archivo se envía al servidor de la UTP, nunca a GitHub. El renombrador propone el nombre del archivo a partir de la ficha.</p>
-    <form class="card formulario" id="formCargar" novalidate>
-      <label class="f ancho" for="cArchivo">Archivo
+  <!-- Carpetas -->
+  <section class="vista" id="v-carpetas" aria-labelledby="t-carpetas" hidden>
+    <h2 id="t-carpetas">Todas las carpetas</h2>
+    <p class="ayuda">Los documentos están ordenados en las mismas carpetas que usa hoy la biblioteca. El candado indica las carpetas a las que no tienes acceso.</p>
+    <div class="carpetas" id="listaCarpetas"></div>
+    <div class="card panel-serie" id="panelSerie" hidden></div>
+  </section>
+
+  <!-- Subir -->
+  <section class="vista" id="v-subir" aria-labelledby="t-subir" hidden>
+    <h2 id="t-subir">Subir un documento</h2>
+    <ol class="pasos" aria-label="Pasos">
+      <li>Elige el archivo.</li>
+      <li>Cuéntanos qué es.</li>
+      <li>Revisa y súbelo.</li>
+    </ol>
+    <form class="card formulario" id="formSubir" novalidate>
+      <label class="f ancho" for="cArchivo">1. Archivo
         <input id="cArchivo" type="file" disabled aria-describedby="cArchivoNota">
       </label>
-      <p id="cArchivoNota" class="nota">La carga se activa cuando el servidor esté disponible.</p>
+      <p id="cArchivoNota" class="nota">Podrás elegir el archivo cuando el repositorio esté conectado al servidor de la universidad.</p>
+      <p class="sub">2. Cuéntanos qué es</p>
       <div class="g2">
-        <label class="f" for="cSerie">Subserie TRD *<select id="cSerie" required></select></label>
-        <label class="f" for="cTipo">Tipo documental *<select id="cTipo" required></select></label>
-        <label class="f ancho" for="cTitulo">Título *<input id="cTitulo" type="text" required autocomplete="off"></label>
-        <label class="f" for="cFecha">Fecha del documento *<input id="cFecha" type="date" required></label>
-        <label class="f" for="cDep">Dependencia o autor *<input id="cDep" type="text" required autocomplete="off"></label>
-        <label class="f" for="cNivel">Nivel de acceso *<select id="cNivel" required></select></label>
-        <label class="f" for="cRet">Tiempo de retención (años) *<input id="cRet" type="number" min="0" max="100" inputmode="numeric" required></label>
-        <label class="f" for="cDisp">Disposición final *<select id="cDisp" required></select></label>
-        <label class="f" for="cClaves">Palabras clave<input id="cClaves" type="text" autocomplete="off"></label>
+        <label class="f" for="cSerie">¿En qué carpeta va?<select id="cSerie" required></select></label>
+        <label class="f" for="cTipo">¿Qué tipo de documento es?<select id="cTipo" required></select></label>
+        <label class="f ancho" for="cTitulo">Nombre del documento<input id="cTitulo" type="text" required autocomplete="off" placeholder="Por ejemplo: Acta de reunión del equipo, marzo"></label>
+        <label class="f" for="cFecha">Fecha del documento<input id="cFecha" type="date" required></label>
+        <label class="f" for="cDep">¿Quién lo produjo?<input id="cDep" type="text" required autocomplete="off" placeholder="Persona o dependencia"></label>
+        <label class="f ancho" for="cNivel">¿Quién puede verlo?<select id="cNivel" required></select></label>
+        <label class="f ancho" for="cClaves">Palabras para encontrarlo (opcional)<input id="cClaves" type="text" autocomplete="off" placeholder="Separadas por comas"></label>
       </div>
+      <details class="mas-opciones">
+        <summary>Datos de gestión documental (los llena el sistema)</summary>
+        <p class="nota">El tiempo que se guarda el documento y lo que pasa al final se toman de las Tablas de Retención Documental. Solo cámbialos si gestión documental lo indica.</p>
+        <div class="g2">
+          <label class="f" for="cRet">Años que se guarda<input id="cRet" type="number" min="0" max="100" inputmode="numeric" placeholder="Según la tabla"></label>
+          <label class="f" for="cDisp">Qué pasa al final<select id="cDisp"></select></label>
+        </div>
+      </details>
       <div class="nombre-propuesto">
-        <span class="lbl">Nombre de archivo propuesto</span>
-        <code id="cNombre">Se genera con el renombrador al elegir el archivo</code>
+        <span class="lbl">Nombre que tendrá el archivo</span>
+        <code id="cNombre">Se pone solo al elegir el archivo</code>
       </div>
+      <p class="sub">3. Revisa y súbelo</p>
       <div class="btns">
-        <button type="button" class="btn" id="btnValidar">Revisar la ficha</button>
-        <button type="submit" class="btn" disabled>Cargar al repositorio</button>
+        <button type="button" class="btn alt" id="btnValidar">Revisar</button>
+        <button type="submit" class="btn" disabled>Subir documento</button>
       </div>
       <p id="cMsg" class="msg" role="status" aria-live="polite"></p>
     </form>
   </section>
 
-  <!-- Ficha -->
-  <section class="vista" id="v-ficha" aria-labelledby="t-ficha" hidden>
-    <h2 id="t-ficha">Ficha del documento</h2>
-    <p class="ayuda">Metadatos que tendrá cada documento del repositorio.</p>
-    <div class="card tabla-wrap">
-      <table class="tabla" id="tablaFicha">
-        <caption class="sr-only">Campos de la ficha del documento</caption>
-        <thead><tr><th scope="col">Campo</th><th scope="col">Descripción</th><th scope="col">Tipo</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div class="card">
-      <h3>Niveles de acceso</h3>
-      <ul class="lista" id="listaNiveles"></ul>
-    </div>
-  </section>
-
-  <!-- Bitácora -->
-  <section class="vista" id="v-bitacora" aria-labelledby="t-bitacora" hidden>
-    <h2 id="t-bitacora">Bitácora de auditoría</h2>
-    <p class="ayuda">Registro de quién cargó, consultó, descargó o modificó cada documento, y cuándo.</p>
+  <!-- Historial -->
+  <section class="vista" id="v-historial" aria-labelledby="t-historial" hidden>
+    <h2 id="t-historial">Historial</h2>
+    <p class="ayuda">Quién subió, abrió, descargó o cambió cada documento, y cuándo.</p>
     <div class="card tabla-wrap">
       <table class="tabla">
-        <caption class="sr-only">Bitácora de auditoría</caption>
-        <thead><tr><th scope="col">Fecha y hora</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Documento</th><th scope="col">Subserie</th></tr></thead>
-        <tbody><tr><td colspan="5" class="celda-vacia">Sin registros. La bitácora empieza con la primera carga.</td></tr></tbody>
+        <caption class="sr-only">Historial de movimientos</caption>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Persona</th><th scope="col">Qué hizo</th><th scope="col">Documento</th></tr></thead>
+        <tbody><tr><td colspan="4" class="celda-vacia">Todavía no hay movimientos.</td></tr></tbody>
       </table>
     </div>
   </section>
 
-  <!-- Reportes -->
-  <section class="vista" id="v-reportes" aria-labelledby="t-reportes" hidden>
-    <h2 id="t-reportes">Reportes</h2>
+  <!-- Informes -->
+  <section class="vista" id="v-informes" aria-labelledby="t-informes" hidden>
+    <h2 id="t-informes">Informes</h2>
     <div class="tarjetas">
-      <div class="card tarjeta"><h3>Inventario documental (FUID)</h3><p>Listado de documentos por serie, con fechas, folios y nivel de acceso, en el formato único de inventario.</p><button type="button" class="btn" disabled>Generar FUID</button></div>
-      <div class="card tarjeta"><h3>Alertas de retención</h3><p>Documentos que cumplen su tiempo de retención y deben pasar a disposición final.</p><button type="button" class="btn" disabled>Ver alertas</button></div>
-      <div class="card tarjeta"><h3>Estadísticas de uso</h3><p>Cargas, consultas y descargas por serie y por mes.</p><button type="button" class="btn" disabled>Ver estadísticas</button></div>
+      <div class="card tarjeta"><h3>Lista de documentos</h3><p>Todos los documentos por carpeta, listos para el inventario documental (FUID).</p><button type="button" class="btn" disabled>Descargar lista</button></div>
+      <div class="card tarjeta"><h3>Documentos por vencer</h3><p>Documentos que ya cumplieron el tiempo que deben guardarse.</p><button type="button" class="btn" disabled>Ver documentos</button></div>
+      <div class="card tarjeta"><h3>Uso del repositorio</h3><p>Cuántos documentos se suben y se consultan cada mes.</p><button type="button" class="btn" disabled>Ver uso</button></div>
     </div>
   </section>
 
-  <!-- Administración -->
-  <section class="vista" id="v-admin" aria-labelledby="t-admin" hidden>
-    <h2 id="t-admin">Administración</h2>
+  <!-- Configuración -->
+  <section class="vista" id="v-config" aria-labelledby="t-config" hidden>
+    <h2 id="t-config">Configuración</h2>
     <div class="card tabla-wrap">
-      <h3>Roles y permisos</h3>
+      <h3>Perfiles y lo que puede hacer cada uno</h3>
       <table class="tabla" id="tablaRoles">
-        <caption class="sr-only">Permisos por rol</caption>
+        <caption class="sr-only">Permisos por perfil</caption>
+        <thead></thead><tbody></tbody>
+      </table>
+    </div>
+    <div class="card tabla-wrap">
+      <h3>Acceso por carpeta (simulación)</h3>
+      <p class="nota">En la versión real el administrador asigna las carpetas persona por persona, y el servidor comprueba el acceso en cada apertura.</p>
+      <table class="tabla" id="tablaAcceso">
+        <caption class="sr-only">Carpetas autorizadas por perfil</caption>
         <thead></thead><tbody></tbody>
       </table>
     </div>
     <div class="card">
-      <h3>Usuarios</h3>
-      <p class="vacio-tit">Sin usuarios registrados.</p>
-      <p>Los usuarios entran con su cuenta @utp.edu.co y el administrador les asigna un rol y sus series.</p>
-      <button type="button" class="btn" disabled>Agregar usuario</button>
+      <h3>Personas</h3>
+      <p>Todavía no hay personas registradas. Cada persona entra con su correo de la universidad y el administrador le asigna un perfil y sus carpetas.</p>
+      <button type="button" class="btn" disabled>Agregar persona</button>
+    </div>
+  </section>
+
+  <!-- Ayuda -->
+  <section class="vista" id="v-ayuda" aria-labelledby="t-ayuda" hidden>
+    <h2 id="t-ayuda">Ayuda</h2>
+    <div class="card">
+      <h3>Datos de cada documento</h3>
+      <p class="ayuda">Al subir un documento te pedimos pocos datos. El resto lo completa el sistema.</p>
+      <div class="tabla-wrap">
+        <table class="tabla" id="tablaFicha">
+          <caption class="sr-only">Datos de cada documento</caption>
+          <thead><tr><th scope="col">Dato</th><th scope="col">Para qué sirve</th><th scope="col">Quién lo llena</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>¿Quién puede ver un documento?</h3>
+      <ul class="lista" id="listaNiveles"></ul>
+    </div>
+    <div class="card">
+      <h3>Preguntas frecuentes</h3>
+      <details class="faq"><summary>¿Mis documentos quedan públicos en internet?</summary><p>No. Solo entran personas de la biblioteca con su correo de la universidad, y los archivos se guardan en un servidor de la UTP.</p></details>
+      <details class="faq"><summary>¿Por qué no puedo abrir una carpeta?</summary><p>Entrar con tu correo solo abre la portada. Cada carpeta tiene sus propias personas autorizadas. Si necesitas una, pide el acceso al administrador del repositorio.</p></details>
+      <details class="faq"><summary>¿Qué son las Tablas de Retención Documental?</summary><p>Son las reglas de la universidad que dicen cuánto tiempo se guarda cada tipo de documento y qué se hace con él al final. El repositorio las aplica por ti.</p></details>
+      <details class="faq"><summary>¿Qué pasa con los documentos que hoy están en el Drive?</summary><p>Se pasarán a este repositorio por partes, sin borrar nada del Drive hasta comprobar que todo quedó bien.</p></details>
     </div>
   </section>
 </main>
 
 <footer class="wrap pie">
-  <p>Esta versión preliminar no guarda datos, no usa cookies y no se conecta a ningún servidor. Los documentos del repositorio nunca se alojan en GitHub: se guardarán en un servidor de la UTP con acceso institucional.</p>
-  <p>Marco aplicado: Tablas de Retención Documental de la UTP, Ley 594 de 2000, Acuerdo 003 de 2015 del AGN, Ley 1581 de 2012 y Decreto 1074 de 2015.</p>
+  <p>Esta versión preliminar no guarda datos, no usa cookies y no se conecta a ningún servidor. Los documentos nunca se publicarán en internet: se guardarán en un servidor de la UTP.</p>
+  <details class="marco"><summary>Normas que cumple</summary><p>Tablas de Retención Documental de la UTP, Ley 594 de 2000 (archivos), Acuerdo 003 de 2015 del Archivo General de la Nación (documentos electrónicos), Ley 1581 de 2012 y Decreto 1074 de 2015 (datos personales).</p></details>
   <p class="version">Herramienta interna · Biblioteca e Información Científica (BIC) · Universidad Tecnológica de Pereira · <span id="version"></span></p>
 </footer>
 </body>
