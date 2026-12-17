@@ -6,7 +6,7 @@
    de la oficina 124000 (consulta del 16 de diciembre de 2026). Los nombres de los grupos
    (01 a 07) están pendientes de confirmar con la TRD vigente. */
 window.RI_ESTRUCTURA = {
-  version: "0.5.0-prueba",
+  version: "0.5.1-prueba",
   fecha: "16/12/2026",
   contacto: "biblioteca@utp.edu.co",
   dominio: "utp.edu.co",
