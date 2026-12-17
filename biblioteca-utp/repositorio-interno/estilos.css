@@ -117,3 +117,126 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 .pie{border-top:1px solid var(--border);padding-block:18px 32px;color:var(--muted);font-size:.84rem}
 .pie p{margin:0 0 6px}
 .pie .version{color:var(--text)}
+
+/* ---------- v0.2: cuadro de inicio de sesión ---------- */
+.dialogo{border:0;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgba(0,16,48,.35)}
+.dialogo::backdrop{background:linear-gradient(135deg,rgba(0,32,74,.92),rgba(0,61,165,.88))}
+.dialogo-cuerpo{display:flex;flex-direction:column;gap:12px;padding:24px 24px 20px}
+.dialogo-cabeza{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--navy-dark),var(--navy));margin:-24px -24px 6px;padding:20px 24px;border-radius:16px 16px 0 0;color:#fff}
+.dialogo-cabeza img{flex:0 0 auto}
+.dialogo-cabeza h2{margin:0;font-size:1.4rem;color:#fff}
+.dialogo-marca{margin:0;font-size:.78rem;color:#dbe5f6}
+.dialogo-cuerpo > p{margin:0}
+.btn-grande{width:100%;min-height:48px;font-size:1rem}
+.previa{border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+.previa summary,.mas-opciones summary,.faq summary,.marco summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--link)}
+.previa[open]{display:flex;flex-direction:column;gap:8px}
+.dialogo-pie{font-size:.86rem;color:var(--muted);text-align:center}
+#sError:empty{display:none}
+
+/* ---------- barra de sesión ---------- */
+.saludo{margin:0;font-family:var(--fuente-titulos);font-size:1.15rem;font-weight:700}
+.sesion-acciones{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.perfil{font-size:.88rem;color:var(--muted)}
+.btn-sm{min-height:44px;padding:6px 14px;font-size:.9rem}
+
+/* ---------- inicio: buscador y equipos ---------- */
+.buscador-inicio{display:flex;gap:10px;margin:4px 0 22px;flex-wrap:wrap}
+.buscador-inicio input{flex:1 1 260px;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--field);background:var(--panel);color:var(--text);font-size:1.02rem}
+.buscador-inicio .btn{min-height:52px;padding-inline:24px}
+.sep-tit{margin-top:28px}
+.tarjetas-equipo{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tarjeta-equipo{appearance:none;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:170px;padding:18px;border-radius:14px;
+  border:1px solid var(--border);border-top:5px solid var(--gold);background:var(--panel);color:var(--text);transition:transform .12s ease,box-shadow .12s ease}
+.tarjeta-equipo:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,32,74,.14)}
+.icono-grande{font-size:2rem;line-height:1}
+.equipo-tit{font-family:var(--fuente-titulos);font-weight:700;font-size:1.08rem}
+.equipo-desc{color:var(--muted);font-size:.9rem;flex:1}
+.equipo-pie{font-size:.86rem;font-weight:700;color:var(--link)}
+
+/* ---------- carpetas ---------- */
+.carpetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.carpeta{appearance:none;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);min-height:44px}
+.carpeta:hover{background:var(--sel)}
+.carpeta[aria-pressed="true"]{background:var(--sel);box-shadow:inset 4px 0 0 var(--gold)}
+.carpeta .icono{font-size:1.4rem;line-height:1.2}
+.carpeta-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.carpeta-tit{font-weight:700}
+.carpeta-desc{font-size:.86rem;color:var(--muted)}
+.cod{font-family:var(--fuente-mono);font-size:.78rem;color:var(--muted)}
+
+/* ---------- espacio de equipo ---------- */
+.btn-volver{appearance:none;cursor:pointer;background:transparent;border:0;color:var(--link);font-weight:600;padding:8px 0;min-height:44px;margin-bottom:6px}
+.equipo-cabeza{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.equipo-cabeza h2{margin:0}
+.equipo-cabeza .nota{margin:0}
+.equipo-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media (max-width:760px){.equipo-grid{grid-template-columns:1fr}}
+
+/* ---------- formularios sencillos ---------- */
+.pasos{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 14px;padding-left:20px;color:var(--muted)}
+.sub{margin:4px 0 0;font-weight:700;font-family:var(--fuente-titulos)}
+.mas-opciones{border-top:1px solid var(--border);padding-top:4px}
+.mas-opciones[open] .g2,.mas-opciones[open] .nota{margin-top:8px}
+.faq{border-bottom:1px solid var(--border)}
+.faq p{margin:0 0 12px;color:var(--muted)}
+.marco p{margin:4px 0 8px}
+
+/* ---------- v0.2: banner como el sitio de la biblioteca ---------- */
+.banner{color:#fff}
+.banner-barra{background:var(--navy-dark)}
+.banner-barra-in{display:flex;align-items:center;gap:12px;padding-block:8px;font-size:.84rem;color:#dbe5f6}
+.banner-barra img{flex:0 0 auto}
+.banner-foto{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(200px,32vw,300px);display:flex;align-items:flex-end;
+  background:#1d4f55 url(img/banner-biblioteca.svg) center/cover no-repeat}
+.banner-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,20,48,.88) 0%,rgba(0,20,48,.45) 45%,rgba(0,20,48,.05) 80%)}
+.banner-foto::after{content:"";position:absolute;z-index:-1;right:-30px;top:18px;width:260px;aspect-ratio:308/153;background:url(../comun/img/ojos-buho.svg) center/contain no-repeat;opacity:.12}
+.banner-texto{padding-block:22px}
+.banner-texto h1{margin:6px 0 4px;font-family:var(--fuente-titulos);font-size:clamp(1.6rem,4vw,2.3rem);text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.banner-texto p{margin:0;max-width:620px;color:#eef3fb;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* ---------- v0.2: botones circulares como el sitio de la biblioteca ---------- */
+.circulos{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px;margin:6px 0 30px}
+.circulo{appearance:none;cursor:pointer;background:transparent;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:10px;width:112px;padding:4px;border-radius:12px}
+.circulo-ico{width:88px;height:88px;border-radius:50%;background:var(--navy-dark);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,32,74,.25);transition:transform .12s ease,background .12s ease}
+.circulo-ico svg{width:44px;height:44px}
+.circulo:hover .circulo-ico{transform:scale(1.06);background:var(--navy)}
+.circulo-txt{font-weight:600;text-align:center;font-size:.95rem;line-height:1.25}
+@media (prefers-color-scheme:dark){.circulo-ico{background:#1f4f9c}}
+@media (max-width:420px){.circulos{gap:14px 10px}.circulo{width:96px}.circulo-ico{width:72px;height:72px}.circulo-ico svg{width:36px;height:36px}}
+
+/* ---------- v0.2: acceso por carpeta ---------- */
+.estado-acceso{font-size:.84rem;font-weight:600;color:var(--muted)}
+.acceso-abierto .estado-acceso{color:var(--ok)}
+.tarjeta-equipo.acceso-sin{border-top-color:var(--field)}
+.tarjeta-equipo.acceso-sin .icono-grande{filter:grayscale(1);opacity:.75}
+.carpeta.acceso-sin{background:var(--bg)}
+#vError:empty{display:none}
+
+/* ---------- v0.2: acceso no permitido (candado que se ríe y mano que dice no) ---------- */
+.dialogo-burla .dialogo-cuerpo{align-items:center;text-align:center;padding-top:20px}
+.dialogo-burla h2{margin:0;font-size:1.4rem;color:var(--err)}
+.btns.centro{justify-content:center}
+.burla{position:relative;width:240px;max-width:100%}
+.candado{display:block;width:100%;height:auto;overflow:visible}
+.candado .cuerpo{transform-box:fill-box;transform-origin:50% 100%;animation:risa .45s ease-in-out infinite alternate}
+.candado .arco{transform-box:fill-box;transform-origin:50% 100%;animation:salto .45s ease-in-out infinite alternate}
+.candado .boca{transform-box:fill-box;transform-origin:50% 0;animation:boca .22s ease-in-out infinite alternate}
+.candado .lagrima{animation:lagrima 1.2s ease-in infinite}
+.candado .lagrima.l2{animation-delay:.6s}
+.candado .mano{transform-box:fill-box;transform-origin:50% 100%;animation:dedo .38s ease-in-out infinite alternate}
+.ja{position:absolute;font-family:var(--fuente-titulos);font-weight:700;color:var(--navy);font-size:1rem;opacity:0;animation:ja 1.8s ease-out infinite}
+.ja1{left:0;top:30%}
+.ja2{left:30%;top:-4%;animation-delay:.6s}
+.ja3{right:-6%;top:-2%;animation-delay:1.2s;color:var(--err)}
+@media (prefers-color-scheme:dark){.ja{color:#9DBBFF}.ja3{color:var(--err)}}
+@keyframes risa{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-6px)}}
+@keyframes salto{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes boca{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes lagrima{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes dedo{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes ja{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){
+  .candado .cuerpo,.candado .arco,.candado .boca,.candado .lagrima,.candado .mano{animation:none}
+  .ja{animation:none;opacity:1}
+}
