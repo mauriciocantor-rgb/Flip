@@ -55,6 +55,7 @@
   /* ---------- Inicio de sesión ---------- */
   $("sContacto").textContent = E.contacto;
   opciones($("verComo"), E.roles.map(function (r) { return [r.id, r.nombre]; }));
+  $("verComo").value = E.perfilPorDefecto;
 
   function privado(ver) {
     document.querySelectorAll("[data-privado]").forEach(function (n) { n.hidden = !ver; });
@@ -77,17 +78,27 @@
       $("sCorreo").focus();
       return;
     }
-    rolActual = E.roles.filter(function (r) { return r.id === $("verComo").value; })[0];
-    var nombre = correo.split("@")[0].split(/[._-]/)[0];
-    nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
-    $("saludo").textContent = "Hola, " + nombre;
-    $("perfil").textContent = "Perfil: " + rolActual.nombre;
-    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
-    privado(true);
-    aplicarRol();
-    mostrar("inicio", true);
-    anunciar("Entraste como " + rolActual.nombre + ".");
+    huella(correo).then(function (h) {
+      var esAdmin = E.administradoresPrueba.indexOf(h) >= 0;
+      var elegido = $("verComo").value;
+      rolActual = E.roles.filter(function (r) { return r.id === (esAdmin ? "admin" : elegido); })[0];
+      var nombre = correo.split("@")[0].split(/[._-]/)[0];
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      $("saludo").textContent = "Hola, " + nombre;
+      $("perfil").textContent = "Perfil: " + rolActual.nombre;
+      if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+      privado(true);
+      aplicarRol();
+      mostrar("inicio", true);
+      anunciar("Entraste como " + rolActual.nombre + ".");
+    });
   });
+  function huella(texto) {
+    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve("");
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
   $("btnSalir").addEventListener("click", function () {
     $("sCorreo").value = "";
     $("saludo").textContent = "Hola";
