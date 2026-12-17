@@ -3,17 +3,17 @@
 Portal del repositorio interno de la Biblioteca e Información Científica (BIC), organizado según las Tablas de Retención Documental de la oficina 124000. Reemplazará la carpeta de Google Drive «Repositorio interno Sistema de Bibliotecas Jorge Roa Martínez».
 
 - **Herramienta (versión preliminar):** `https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/repositorio-interno/`
-- **Estado:** versión 0.4.0-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
+- **Estado:** versión 0.5.0-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
 
-## Cómo funciona (versión de prueba 0.3)
+## Cómo funciona (versión de prueba 0.5)
 
 1. **Cuadro de inicio de sesión** al abrir la página: correo @utp.edu.co (en la versión real se confirma con la cuenta de Google de la UTP). Nada del contenido se ve antes de entrar.
 2. **Portada** con banner al estilo del sitio de la biblioteca, botones circulares de acceso rápido y las **tarjetas de los 8 equipos de trabajo**, más las otras carpetas.
 3. **Acceso por carpeta:** entrar con el correo solo abre la portada. Si alguien abre un equipo al que no está autorizado, aparece una figura animada (un candado que se ríe y una mano que dice «no») con la nota «Acceso no permitido. Solicita el acceso al administrador del repositorio».
-4. **Versión de prueba:** el correo del administrador se reconoce por su huella SHA-256 (no se publica en texto) y entra como Administrador; cualquier otro correo @utp.edu.co entra como «Equipo de la biblioteca», salvo que se elija otro perfil en «Versión de prueba: elegir perfil».
+4. **Usuarios autorizados (versión de prueba):** solo entran los correos de la lista `usuariosPrueba` (en `datos-estructura.js`), guardados como huella SHA-256, sin el correo en texto. Cada usuario tiene un perfil y sus carpetas permitidas: el administrador abre todo; el usuario de prueba de acceso (perfil «Equipo de la biblioteca») abre Brigadas, Redes sociales, Píldoras del conocimiento y Códigos QR, y tiene restringidos SEBIC, Estilos de citación, Identidad digital en la web y Cultura y entretenimiento. Un correo @utp.edu.co que no está en la lista no entra y se le pide solicitar acceso al administrador.
 5. Lenguaje sencillo para cualquier usuario; los datos de gestión documental (retención y disposición final) quedan en «opciones avanzadas» y los calcula el sistema.
 
-En la vista previa, el acceso por carpeta se simula según el perfil elegido. En la versión real lo decide el servidor: ocultar algo en la interfaz no es seguridad. Los integrantes de cada equipo no se publican en esta página; vendrán del servidor.
+En la vista previa, el acceso por carpeta se simula con esa lista, y cualquiera que lea el código podría saltarlo. En la versión real lo decide el servidor: ocultar algo en la interfaz no es seguridad. Los integrantes de cada equipo no se publican en esta página; vendrán del servidor.
 
 ## Arquitectura prevista
 
@@ -52,7 +52,7 @@ Código de inserción:
 
 ## Pruebas (16/12/2026, versión 0.2)
 
-46 de 46 pruebas correctas en Chromium (Playwright): carga sin errores de consola ni CSP, ninguna petición externa, fuentes del CRIE, cuadro de sesión al entrar (foco en el correo, Escape no lo salta, rechaza correos que no son de la UTP), contenido oculto antes de entrar, 8 tarjetas de equipos, botones circulares por perfil, acceso no permitido con la figura animada, subir desde un equipo con su carpeta preseleccionada, revisión de la ficha, cerrar sesión, sin almacenamiento, axe-core WCAG 2.2 AA sin violaciones (modo claro y oscuro, incluidos los cuadros de diálogo) y sin desplazamiento horizontal a 360 px.
+48 de 48 pruebas correctas en Chromium (Playwright): carga sin errores de consola ni CSP, ninguna petición externa, fuentes del CRIE, cuadro de sesión al entrar (foco en el correo, Escape no lo salta, rechaza correos que no son de la UTP y correos UTP no autorizados), usuario de prueba con 4 equipos abiertos y 4 restringidos, contenido oculto antes de entrar, 8 tarjetas de equipos, botones circulares por perfil, acceso no permitido con la figura animada, subir desde un equipo con su carpeta preseleccionada, revisión de la ficha, cerrar sesión, sin almacenamiento, axe-core WCAG 2.2 AA sin violaciones (modo claro y oscuro, incluidos los cuadros de diálogo) y sin desplazamiento horizontal a 360 px.
 
 ## Pendiente
 
