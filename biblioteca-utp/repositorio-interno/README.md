@@ -9,7 +9,7 @@ Portal del repositorio interno de la Biblioteca e Información Científica (BIC)
 
 1. **Cuadro de inicio de sesión** al abrir la página: correo @utp.edu.co (en la versión real se confirma con la cuenta de Google de la UTP). Nada del contenido se ve antes de entrar.
 2. **Portada** con banner al estilo del sitio de la biblioteca, botones circulares de acceso rápido y las **tarjetas de los 8 equipos de trabajo**, más las otras carpetas.
-3. **Acceso por carpeta:** entrar con el correo solo abre la portada. Si alguien abre un equipo al que no está autorizado, aparece una figura animada (un candado que se ríe y una mano que dice «no») con la nota «Acceso no permitido. Solicita el acceso al administrador del repositorio».
+3. **Acceso por carpeta:** entrar con el correo solo abre la portada. Si alguien abre un equipo al que no está autorizado, aparece un candado animado que se ríe con la nota «Acceso no permitido. Solicita el acceso al administrador del repositorio».
 4. **Usuarios autorizados (versión de prueba):** solo entran los correos de la lista `usuariosPrueba` (en `datos-estructura.js`), guardados como huella SHA-256, sin el correo en texto. Cada usuario tiene un perfil y sus carpetas permitidas: el administrador abre todo; el usuario de prueba de acceso (perfil «Equipo de la biblioteca») abre Brigadas, Redes sociales, Píldoras del conocimiento y Códigos QR, y tiene restringidos SEBIC, Estilos de citación, Identidad digital en la web y Cultura y entretenimiento. Un correo @utp.edu.co que no está en la lista no entra y se le pide solicitar acceso al administrador.
 5. Lenguaje sencillo para cualquier usuario; los datos de gestión documental (retención y disposición final) quedan en «opciones avanzadas» y los calcula el sistema.
 
