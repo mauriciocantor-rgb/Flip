@@ -95,7 +95,22 @@
       <span>Sistema de Bibliotecas Jorge Roa Martínez · Universidad Tecnológica de Pereira</span>
     </div>
   </div>
-  <div class="banner-foto" role="img" aria-label="Sala de lectura de la Biblioteca Jorge Roa Martínez, con ventanales hacia el campus y estanterías de libros">
+  <div class="banner-foto" role="region" aria-roledescription="carrusel" aria-label="Salas de la Biblioteca Jorge Roa Martínez">
+    <div class="carrusel" id="carrusel">
+      <div class="diapo diapo-1 activa" role="img" aria-label="Ventanales de la biblioteca con vista al jardín y los árboles del campus"></div>
+      <div class="diapo diapo-2" role="img" aria-label="Sala general con estanterías, computadores de consulta y sillas de descanso" aria-hidden="true"></div>
+      <div class="diapo diapo-3" role="img" aria-label="Sala de estudio con mesas de trabajo, tapete verde y obras de arte colgadas" aria-hidden="true"></div>
+      <div class="diapo diapo-4" role="img" aria-label="Estanterías de libros junto a un sofá curvo para leer" aria-hidden="true"></div>
+    </div>
+    <div class="carrusel-controles" id="carruselControles">
+      <button type="button" class="carrusel-pausa" id="carruselPausa" aria-label="Pausar el carrusel de fotos">❚❚</button>
+      <div class="carrusel-puntos" role="group" aria-label="Elegir foto">
+        <button type="button" class="punto activo" data-diapo="0" aria-label="Foto 1 de 4" aria-current="true"></button>
+        <button type="button" class="punto" data-diapo="1" aria-label="Foto 2 de 4"></button>
+        <button type="button" class="punto" data-diapo="2" aria-label="Foto 3 de 4"></button>
+        <button type="button" class="punto" data-diapo="3" aria-label="Foto 4 de 4"></button>
+      </div>
+    </div>
     <div class="wrap banner-texto">
       <span class="badge">Herramienta interna · BIC</span>
       <h1>Repositorio interno</h1>

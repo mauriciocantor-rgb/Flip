@@ -329,4 +329,32 @@
   aplicarRol();
   mostrar("inicio", false);
   abrirSesion();
+
+  /* ---------- Carrusel de salas (v0.4) ---------- */
+  (function carrusel() {
+    var diapos = document.querySelectorAll("#carrusel .diapo");
+    var puntos = document.querySelectorAll("#carruselControles .punto");
+    var pausa = document.getElementById("carruselPausa");
+    if (!diapos.length || !pausa) return;
+    var actual = 0, temporizador = null;
+    var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function ir(n) {
+      actual = (n + diapos.length) % diapos.length;
+      diapos.forEach(function (d, i) {
+        d.classList.toggle("activa", i === actual);
+        if (i === actual) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true");
+      });
+      puntos.forEach(function (p, i) {
+        p.classList.toggle("activo", i === actual);
+        if (i === actual) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
+      });
+    }
+    function iniciar() { detener(); temporizador = setInterval(function () { ir(actual + 1); }, 6000);
+      pausa.textContent = "❚❚"; pausa.setAttribute("aria-label", "Pausar el carrusel de fotos"); }
+    function detener() { if (temporizador) clearInterval(temporizador); temporizador = null;
+      pausa.textContent = "▶"; pausa.setAttribute("aria-label", "Reanudar el carrusel de fotos"); }
+    pausa.addEventListener("click", function () { if (temporizador) detener(); else iniciar(); });
+    puntos.forEach(function (p) { p.addEventListener("click", function () { ir(+p.dataset.diapo); detener(); }); });
+    if (quieto) detener(); else iniciar();
+  })();
 })();

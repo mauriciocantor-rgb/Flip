@@ -188,7 +188,7 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
 .banner-barra-in{display:flex;align-items:center;gap:12px;padding-block:8px;font-size:.84rem;color:#dbe5f6}
 .banner-barra img{flex:0 0 auto}
 .banner-foto{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(200px,32vw,300px);display:flex;align-items:flex-end;
-  background:#1d4f55 url(img/banner-biblioteca.jpg) center 40%/cover no-repeat}
+  background:#1d4f55}
 .banner-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,20,48,.88) 0%,rgba(0,20,48,.45) 45%,rgba(0,20,48,.05) 80%)}
 .banner-texto{padding-block:22px}
 .banner-texto h1{margin:6px 0 4px;font-family:var(--fuente-titulos);font-size:clamp(1.6rem,4vw,2.3rem);text-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -239,3 +239,21 @@ label.f.bad input,label.f.bad select{border-color:var(--err);background:var(--er
   .candado .cuerpo,.candado .arco,.candado .boca,.candado .lagrima,.candado .mano{animation:none}
   .ja{animation:none;opacity:1}
 }
+
+/* ---------- v0.4: carrusel de salas en el banner ---------- */
+.carrusel{position:absolute;inset:0;z-index:-2}
+.diapo{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.diapo.activa{opacity:1}
+.diapo-1{background-image:url(img/banner-sala-1.jpg)}
+.diapo-2{background-image:url(img/banner-sala-2.jpg)}
+.diapo-3{background-image:url(img/banner-sala-3.jpg)}
+.diapo-4{background-image:url(img/banner-sala-4.jpg)}
+.carrusel-controles{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:1}
+.carrusel-pausa{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,20,48,.55);color:#fff;font-size:.8rem;cursor:pointer}
+.carrusel-puntos{display:flex}
+.punto{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.punto::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(0,20,48,.4);box-shadow:0 0 4px rgba(0,0,0,.5)}
+.punto.activo::before{background:var(--gold,#F2A900);border-color:var(--gold,#F2A900)}
+.carrusel-pausa:focus-visible,.punto:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+@media (max-width:620px){.carrusel-controles{right:8px;top:8px;bottom:auto}}
+@media (prefers-reduced-motion:reduce){.diapo{transition:none}}
