@@ -1,12 +1,14 @@
 /* Repositorio interno · Sistema de Bibliotecas Jorge Roa Martínez (UTP) · lógica de la interfaz
    Versión preliminar: solo estructura. No guarda datos, no usa almacenamiento local
-   ni se conecta a ningún servidor (CSP connect-src 'none'). */
+   ni se conecta a ningún servidor (CSP connect-src 'none'). El inicio de sesión real
+   se hará con la cuenta institucional de Google a través del servidor de la UTP. */
 (function () {
   "use strict";
   var E = window.RI_ESTRUCTURA;
   var TRD = window.BIC_TRD || { tipologias: [] };
   var $ = function (id) { return document.getElementById(id); };
   var rolActual = E.roles[0];
+  var dlg = $("dlgSesion");
 
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
@@ -21,21 +23,85 @@
     lista.forEach(function (o) { sel.appendChild(el("option", { value: o[0] }, o[1])); });
   }
 
-  var subseries = [];
-  E.cuadro.forEach(function (g) { g.subseries.forEach(function (s) { subseries.push(s); }); });
-  var tipos = [];
-  var vistos = {};
+  var carpetas = [];
+  E.cuadro.forEach(function (g) { g.subseries.forEach(function (s) { carpetas.push(s); }); });
+  var tipos = [], vistos = {};
   TRD.tipologias.forEach(function (t) {
-    if (t[3] === "BIC" && !vistos[t[2]]) { vistos[t[2]] = 1; tipos.push([t[1], t[2] + " (" + t[0] + ")"]); }
+    if (t[3] === "BIC" && !vistos[t[2]]) { vistos[t[2]] = 1; tipos.push([t[1], t[2]]); }
   });
+  tipos.sort(function (a, b) { return a[1].localeCompare(b[1], "es"); });
   var niveles = E.niveles.map(function (n) { return [n[0], n[1]]; });
 
-  /* ---------- Navegación ---------- */
+  /* ---------- Acceso por carpeta ----------
+     Entrar con el correo solo abre la portada; cada carpeta tiene sus personas
+     autorizadas. En la vista previa se simula por perfil. En la versión real el
+     servidor decide el acceso: ocultar algo en la interfaz no es seguridad. */
+  var dDen = $("dlgDenegado");
+  function abrirModal(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
+  function cerrarModal(d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+  function puedeVer(cod) {
+    var a = E.accesoSimulado[rolActual.id];
+    return a === "*" || (a || []).indexOf(cod) >= 0;
+  }
+  function conAcceso(cod, nombre, abrir) {
+    if (puedeVer(cod)) { abrir(); return; }
+    $("dCarpeta").textContent = nombre;
+    abrirModal(dDen);
+    $("dCerrar").focus();
+    anunciar("Acceso no permitido a " + nombre + ". Solicita el acceso al administrador.");
+  }
+  $("dCerrar").addEventListener("click", function () { cerrarModal(dDen); });
+
+  /* ---------- Inicio de sesión ---------- */
+  $("sContacto").textContent = E.contacto;
+  opciones($("verComo"), E.roles.map(function (r) { return [r.id, r.nombre]; }));
+
+  function privado(ver) {
+    document.querySelectorAll("[data-privado]").forEach(function (n) { n.hidden = !ver; });
+  }
+  function abrirSesion() {
+    $("sError").textContent = "";
+    $("sCorreo").removeAttribute("aria-invalid");
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    $("sCorreo").focus();
+  }
+  dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); }); // no se cierra sin entrar
+
+  $("formSesion").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var correo = $("sCorreo").value.trim().toLowerCase();
+    var valido = /^[a-z0-9._%+-]+@utp\.edu\.co$/.test(correo);
+    if (!valido) {
+      $("sCorreo").setAttribute("aria-invalid", "true");
+      $("sError").textContent = correo ? "Ese correo no es de la UTP. Debe terminar en @" + E.dominio + "." : "Escribe tu correo institucional.";
+      $("sCorreo").focus();
+      return;
+    }
+    rolActual = E.roles.filter(function (r) { return r.id === $("verComo").value; })[0];
+    var nombre = correo.split("@")[0].split(/[._-]/)[0];
+    nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+    $("saludo").textContent = "Hola, " + nombre;
+    $("perfil").textContent = "Perfil: " + rolActual.nombre;
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+    privado(true);
+    aplicarRol();
+    mostrar("inicio", true);
+    anunciar("Entraste como " + rolActual.nombre + ".");
+  });
+  $("btnSalir").addEventListener("click", function () {
+    $("sCorreo").value = "";
+    $("saludo").textContent = "Hola";
+    $("perfil").textContent = "";
+    $("panelSerie").hidden = true;
+    privado(false);
+    abrirSesion();
+  });
+
+  /* ---------- Menú ---------- */
   var botones = Array.prototype.slice.call(document.querySelectorAll("#menu button"));
   function mostrar(vista, foco) {
     botones.forEach(function (b) {
-      var activo = b.dataset.vista === vista;
-      if (activo) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      if (b.dataset.vista === vista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     document.querySelectorAll(".vista").forEach(function (s) { s.hidden = s.id !== "v-" + vista; });
     if (foco) { var h = document.querySelector("#v-" + vista + " h2"); h.setAttribute("tabindex", "-1"); h.focus(); }
@@ -43,119 +109,164 @@
   }
   botones.forEach(function (b) { b.addEventListener("click", function () { mostrar(b.dataset.vista, true); }); });
 
-  /* ---------- Vista previa por rol ---------- */
-  opciones($("verComo"), E.roles.map(function (r) { return [r.id, r.nombre]; }));
   function aplicarRol() {
-    rolActual = E.roles.filter(function (r) { return r.id === $("verComo").value; })[0];
     botones.forEach(function (b) {
       var p = b.dataset.permiso;
       b.parentNode.hidden = p ? !rolActual.permisos[p] : false;
     });
-    var actual = document.querySelector("#menu button[aria-current='page']");
-    if (actual && actual.parentNode.hidden) mostrar("inicio", false);
-    pintarInicio();
-    anunciar("Vista previa como " + rolActual.nombre + ".");
+    $("eSubir").hidden = !rolActual.permisos.cargar;
+    pintarListas();
+    document.querySelectorAll(".circulo[data-permiso]").forEach(function (c) { c.hidden = !rolActual.permisos[c.dataset.permiso]; });
   }
-  $("verComo").addEventListener("change", aplicarRol);
 
-  /* ---------- Inicio ---------- */
-  var modulos = [
-    ["explorar", "Explorar por TRD", "Recorre las series y subseries del cuadro de clasificación de la oficina 124000.", null],
-    ["buscar", "Buscar", "Encuentra documentos por texto, subserie, tipo documental, fecha o nivel de acceso.", null],
-    ["cargar", "Cargar documento", "Sube un documento con su ficha; el renombrador propone el nombre del archivo.", "cargar"],
-    ["ficha", "Ficha del documento", "Consulta los metadatos que acompañan a cada documento.", null],
-    ["bitacora", "Bitácora", "Revisa quién cargó, consultó o modificó cada documento.", "bitacora"],
-    ["reportes", "Reportes", "Genera el inventario documental (FUID) y las alertas de retención.", "reportes"],
-    ["admin", "Administración", "Gestiona usuarios, roles y el cuadro de clasificación.", "administrar"]
-  ];
-  function pintarInicio() {
-    var c = $("tarjetasInicio");
-    c.textContent = "";
-    modulos.forEach(function (m) {
-      if (m[3] && !rolActual.permisos[m[3]]) return;
-      var t = el("div", { "class": "card tarjeta" });
-      t.appendChild(el("h3", null, m[1]));
-      t.appendChild(el("p", null, m[2]));
-      var b = el("button", { type: "button", "class": "btn alt" }, "Abrir");
-      b.setAttribute("aria-label", "Abrir " + m[1]);
-      b.addEventListener("click", function () { mostrar(m[0], true); });
-      t.appendChild(b);
-      c.appendChild(t);
+  /* ---------- Equipos (inicio) ---------- */
+  var porCodigo = {};
+  carpetas.forEach(function (s) { porCodigo[s[0]] = s; });
+  var codigosEquipo = {};
+  E.equipos.forEach(function (q) { codigosEquipo[q[0]] = 1; });
+  var equipoActual = null;
+
+  function estadoAcceso(cod) {
+    return puedeVer(cod) ? ["abierto", "🔓 Tienes acceso"] : ["sin", "🔒 Sin acceso"];
+  }
+  function pintarListas() {
+    $("tarjetasEquipos").textContent = "";
+    $("otrasCarpetas").textContent = "";
+    $("listaCarpetas").textContent = "";
+    pintarEquipos(); pintarOtras(); pintarCarpetas();
+  }
+  function pintarEquipos() {
+    var c = $("tarjetasEquipos");
+    E.equipos.forEach(function (q) {
+      var s = porCodigo[q[0]];
+      var b = el("button", { type: "button", "class": "tarjeta-equipo" });
+      b.appendChild(el("span", { "class": "icono-grande", "aria-hidden": "true" }, q[2]));
+      b.appendChild(el("span", { "class": "equipo-tit" }, q[1]));
+      b.appendChild(el("span", { "class": "equipo-desc" }, s ? s[2] : ""));
+      var st = estadoAcceso(q[0]);
+      b.classList.add("acceso-" + st[0]);
+      b.appendChild(el("span", { "class": "estado-acceso" }, st[1]));
+      b.appendChild(el("span", { "class": "equipo-pie" }, st[0] === "sin" ? "Pedir acceso" : "Entrar"));
+      b.addEventListener("click", function () { abrirEquipo(q); });
+      c.appendChild(b);
     });
   }
-  $("cSeries").textContent = String(subseries.length);
-
-  /* ---------- Explorador ---------- */
-  function pintarArbol() {
-    var a = $("arbol");
-    E.cuadro.forEach(function (g, i) {
-      var d = el("details");
-      if (i === 0) d.open = true;
-      d.appendChild(el("summary", null, g.grupo));
-      var ul = el("ul", { role: "list" });
-      g.subseries.forEach(function (s) {
-        var li = el("li");
-        var b = el("button", { type: "button", "aria-pressed": "false" });
-        b.appendChild(el("span", { "class": "cod" }, s[0]));
-        b.appendChild(el("span", null, s[1]));
-        b.addEventListener("click", function () { seleccionarSerie(s, b); });
-        li.appendChild(b); ul.appendChild(li);
-      });
-      d.appendChild(ul);
-      a.appendChild(d);
+  function pintarOtras() {
+    var c = $("otrasCarpetas");
+    carpetas.forEach(function (s) {
+      if (codigosEquipo[s[0]]) return;
+      c.appendChild(botonCarpeta(s, function (bt) { conAcceso(s[0], s[1], function () { mostrar("carpetas", false); verCarpeta(s, buscarBoton(s[0]) || bt); }); }));
     });
   }
-  function seleccionarSerie(s, boton) {
-    document.querySelectorAll("#arbol button[aria-pressed]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+  function abrirEquipo(q) {
+    conAcceso(q[0], q[1], function () { entrarEquipo(q); });
+  }
+  function entrarEquipo(q) {
+    equipoActual = q;
+    var s = porCodigo[q[0]];
+    $("eIcono").textContent = q[2];
+    $("t-equipo").textContent = q[1];
+    $("eCodigo").textContent = (s ? s[2] + " " : "") + "Carpeta " + q[0] + ".";
+    mostrar("equipo", true);
+    anunciar("Espacio del equipo " + q[1] + ".");
+  }
+  document.querySelectorAll(".circulo").forEach(function (c) {
+    c.addEventListener("click", function () { mostrar(c.dataset.ir, true); });
+  });
+  $("btnVolver").addEventListener("click", function () { mostrar("inicio", true); });
+  $("eSubir").addEventListener("click", function () {
+    if (equipoActual) $("cSerie").value = equipoActual[0];
+    mostrar("subir", true);
+  });
+  $("eBuscar").addEventListener("click", function () {
+    if (equipoActual) { $("bSerie").value = equipoActual[0]; $("formBuscar").querySelector(".mas-opciones").open = true; }
+    mostrar("buscar", true);
+  });
+  $("formInicio").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    $("bTexto").value = $("iTexto").value;
+    mostrar("buscar", true);
+    anunciar("Búsqueda sin resultados: todavía no hay documentos.");
+  });
+
+  /* ---------- Carpetas ---------- */
+  function botonCarpeta(s, alClic) {
+    var b = el("button", { type: "button", "class": "carpeta", "aria-pressed": "false", "data-codigo": s[0] });
+    b.appendChild(el("span", { "class": "icono", "aria-hidden": "true" }, puedeVer(s[0]) ? "📁" : "🔒"));
+    var t = el("span", { "class": "carpeta-txt" });
+    t.appendChild(el("span", { "class": "carpeta-tit" }, s[1]));
+    t.appendChild(el("span", { "class": "carpeta-desc" }, s[2]));
+    var st = estadoAcceso(s[0]);
+    b.classList.add("acceso-" + st[0]);
+    t.appendChild(el("span", { "class": "estado-acceso" }, st[1]));
+    t.appendChild(el("span", { "class": "cod" }, "Código " + s[0]));
+    b.appendChild(t);
+    b.addEventListener("click", function () { alClic(b); });
+    return b;
+  }
+  function buscarBoton(cod) { return document.querySelector("#listaCarpetas .carpeta[data-codigo='" + cod + "']"); }
+  function pintarCarpetas() {
+    var c = $("listaCarpetas");
+    carpetas.forEach(function (s) { c.appendChild(botonCarpeta(s, function (bt) { conAcceso(s[0], s[1], function () { verCarpeta(s, buscarBoton(s[0]) || bt); }); })); });
+  }
+  var carpetaActual = null;
+  function verCarpeta(s, boton) {
+    carpetaActual = s[0];
+    document.querySelectorAll("#listaCarpetas .carpeta").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     boton.setAttribute("aria-pressed", "true");
     var p = $("panelSerie");
     p.textContent = "";
-    p.appendChild(el("p", { "class": "cod" }, s[0]));
-    p.appendChild(el("h3", null, s[1]));
+    p.hidden = false;
+    p.appendChild(el("h3", null, "📁 " + s[1]));
+    p.appendChild(el("p", { "class": "nota" }, s[2] + " Código " + s[0] + "."));
     var v = el("div", { "class": "vacio" });
-    v.appendChild(el("p", { "class": "vacio-tit" }, "Esta subserie aún no tiene documentos."));
-    v.appendChild(el("p", null, "Sus documentos se cargarán durante la migración desde el Drive."));
+    v.appendChild(el("p", { "class": "vacio-tit" }, "Esta carpeta todavía está vacía."));
+    v.appendChild(el("p", null, "Sus documentos llegarán cuando se pasen desde el Drive."));
     p.appendChild(v);
-    anunciar("Subserie " + s[0] + ", " + s[1] + ": sin documentos.");
+    p.setAttribute("tabindex", "-1");
+    p.focus();
+    anunciar("Carpeta " + s[1] + ": vacía.");
   }
 
   /* ---------- Formularios ---------- */
-  var listaSeries = subseries.map(function (s) { return [s[0], s[0] + " · " + s[1]]; });
-  opciones($("bSerie"), listaSeries, "Todas");
-  opciones($("bTipo"), tipos, "Todos");
-  opciones($("bNivel"), niveles, "Todos");
-  opciones($("cSerie"), listaSeries, "Elige una subserie");
-  opciones($("cTipo"), tipos, "Elige un tipo documental");
-  opciones($("cNivel"), niveles, "Elige un nivel");
-  opciones($("cDisp"), E.disposicion.map(function (d) { return [d, d]; }), "Elige una opción");
+  var listaCarpetas = carpetas.map(function (s) { return [s[0], s[1]]; });
+  opciones($("bSerie"), listaCarpetas, "Todas las carpetas");
+  opciones($("bTipo"), tipos, "Todos los tipos");
+  opciones($("bNivel"), niveles, "Cualquiera");
+  opciones($("cSerie"), listaCarpetas, "Elige una carpeta");
+  opciones($("cTipo"), tipos, "Elige un tipo");
+  opciones($("cNivel"), niveles, "Elige quién puede verlo");
+  opciones($("cDisp"), E.disposicion.map(function (d) { return [d, d]; }), "Según la tabla");
 
   $("formBuscar").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    anunciar("Búsqueda sin resultados: aún no hay documentos cargados.");
+    anunciar("Búsqueda sin resultados: todavía no hay documentos.");
   });
 
+  var obligatorios = [["cSerie", "la carpeta"], ["cTipo", "el tipo de documento"], ["cTitulo", "el nombre"],
+    ["cFecha", "la fecha"], ["cDep", "quién lo produjo"], ["cNivel", "quién puede verlo"]];
   $("btnValidar").addEventListener("click", function () {
-    var campos = ["cSerie", "cTipo", "cTitulo", "cFecha", "cDep", "cNivel", "cRet", "cDisp"];
     var faltan = [];
-    campos.forEach(function (id) {
-      var c = $(id), lab = c.closest("label");
-      var malo = !c.value || (id === "cRet" && (Number(c.value) < 0 || Number(c.value) > 100));
-      lab.classList.toggle("bad", malo);
+    obligatorios.forEach(function (o) {
+      var c = $(o[0]), malo = !c.value;
+      c.closest("label").classList.toggle("bad", malo);
       c.setAttribute("aria-invalid", malo ? "true" : "false");
-      if (malo) faltan.push(lab.firstChild.textContent.replace("*", "").trim());
+      if (malo) faltan.push(o[1]);
     });
+    var r = $("cRet");
+    if (r.value && (Number(r.value) < 0 || Number(r.value) > 100)) faltan.push("los años (entre 0 y 100)");
     var m = $("cMsg");
     if (faltan.length) {
       m.className = "msg err";
-      m.textContent = "Falta completar: " + faltan.join(", ") + ".";
+      m.textContent = "Te falta: " + faltan.join(", ") + ".";
     } else {
       m.className = "msg ok";
-      m.textContent = "La ficha está completa. La carga se habilitará cuando el servidor esté activo.";
+      m.textContent = "¡Todo listo! Podrás subirlo cuando el repositorio esté conectado al servidor.";
     }
   });
-  $("formCargar").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  $("formSubir").addEventListener("submit", function (ev) { ev.preventDefault(); });
 
-  /* ---------- Ficha, roles ---------- */
+  /* ---------- Ayuda y configuración ---------- */
   var tb = document.querySelector("#tablaFicha tbody");
   E.ficha.forEach(function (f) {
     var tr = el("tr");
@@ -170,10 +281,10 @@
     li.appendChild(document.createTextNode(n[2]));
     $("listaNiveles").appendChild(li);
   });
-  var th = document.querySelector("#tablaRoles thead"), trh = el("tr");
-  trh.appendChild(el("th", { scope: "col" }, "Rol"));
+  var trh = el("tr");
+  trh.appendChild(el("th", { scope: "col" }, "Perfil"));
   E.permisosEtiquetas.forEach(function (p) { trh.appendChild(el("th", { scope: "col" }, p[1])); });
-  th.appendChild(trh);
+  document.querySelector("#tablaRoles thead").appendChild(trh);
   var tbr = document.querySelector("#tablaRoles tbody");
   E.roles.forEach(function (r) {
     var tr = el("tr"), c = el("th", { scope: "row" });
@@ -188,11 +299,23 @@
     tbr.appendChild(tr);
   });
 
+  var tha = el("tr");
+  tha.appendChild(el("th", { scope: "col" }, "Carpeta de equipo"));
+  E.roles.forEach(function (r) { tha.appendChild(el("th", { scope: "col" }, r.nombre)); });
+  document.querySelector("#tablaAcceso thead").appendChild(tha);
+  E.equipos.forEach(function (q) {
+    var tr = el("tr");
+    tr.appendChild(el("th", { scope: "row" }, q[1]));
+    E.roles.forEach(function (r) {
+      var a = E.accesoSimulado[r.id], si = a === "*" || a.indexOf(q[0]) >= 0;
+      tr.appendChild(el("td", { "class": si ? "si" : "no" }, si ? "Sí" : "No"));
+    });
+    document.querySelector("#tablaAcceso tbody").appendChild(tr);
+  });
+
   $("version").textContent = "Versión " + E.version + " · " + E.fecha;
 
-  pintarArbol();
   aplicarRol();
-  var inicial = (location.hash || "#inicio").slice(1);
-  var valida = botones.some(function (b) { return b.dataset.vista === inicial && !b.parentNode.hidden; });
-  mostrar(valida ? inicial : "inicio", false);
+  mostrar("inicio", false);
+  abrirSesion();
 })();
