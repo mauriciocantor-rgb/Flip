@@ -1,0 +1,252 @@
+[
+ {
+  "prueba": "[light] carga sin errores de consola ni CSP",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] ninguna petición externa",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] fuentes CRIE cargadas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] cuadro de sesión abierto al entrar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] contenido oculto antes de iniciar sesión",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] axe en el cuadro de sesión",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "foco inicial en el correo",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Escape no salta el inicio de sesión",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "rechaza correo que no es de la UTP",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] tras iniciar sesión aparecen los 8 equipos",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "administrador: saludo y perfil",
+  "ok": true,
+  "detalle": "Perfil: Administrador"
+ },
+ {
+  "prueba": "6 botones circulares para administrador",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "10 carpetas generales (18 menos las 8 de equipos)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "administrador entra directo al equipo SEBIC",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "subir desde el equipo preselecciona su carpeta",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "revisar avisa lo que falta",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "ficha completa reconocida",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "botón circular lleva a Carpetas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista buscar visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista carpetas visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista subir visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista historial visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista informes visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista config visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista ayuda visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "vista inicio visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "cerrar sesión vuelve al cuadro y oculta el contenido",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "perfil equipo BIC: sin subir ni configurar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "equipo no autorizado: figura animada y nota de acceso no permitido",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "el candado se ríe (animado)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "axe en el aviso de acceso restringido",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "perfil equipo BIC: sin botón subir en el equipo",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "sin almacenamiento local ni cookies",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "correo UTP no autorizado: no entra y se le pide solicitar acceso",
+  "ok": true,
+  "detalle": "Tu correo no tiene acceso al repositorio interno. Solicita el acceso al administrador del repositorio."
+ },
+ {
+  "prueba": "usuario de prueba entra como Equipo de la biblioteca con saludo Richard",
+  "ok": true,
+  "detalle": "Hola, Richard / Perfil: Equipo de la biblioteca"
+ },
+ {
+  "prueba": "usuario de prueba: 4 equipos abiertos y 4 restringidos",
+  "ok": true,
+  "detalle": "4"
+ },
+ {
+  "prueba": "los correos autorizados no aparecen en el código",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "el correo del administrador no aparece en el código",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[light] axe-core WCAG 2.2 AA sin violaciones en todas las vistas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] carga sin errores de consola ni CSP",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] ninguna petición externa",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] fuentes CRIE cargadas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] cuadro de sesión abierto al entrar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] contenido oculto antes de iniciar sesión",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] axe en el cuadro de sesión",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] tras iniciar sesión aparecen los 8 equipos",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[dark] axe-core WCAG 2.2 AA sin violaciones en todas las vistas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "carrusel: las fotos 3 y 4 no se descargan al abrir",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "solo con teclado: ingresar y abrir un equipo",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "sin desplazamiento horizontal a 360 px",
+  "ok": true,
+  "detalle": "360"
+ }
+]

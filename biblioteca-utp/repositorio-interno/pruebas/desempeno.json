@@ -1,0 +1,18 @@
+{
+ "local_sin_limite": {
+  "dcl": 90,
+  "load": 94,
+  "dialogo": 123,
+  "login": 83,
+  "vista": 48,
+  "kb": 501
+ },
+ "4G_lenta": {
+  "dcl": 935,
+  "load": 2168,
+  "dialogo": 1002,
+  "login": 76,
+  "vista": 30,
+  "kb": 501
+ }
+}
