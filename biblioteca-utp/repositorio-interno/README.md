@@ -3,7 +3,7 @@
 Portal del repositorio interno de la Biblioteca e Información Científica (BIC), organizado según las Tablas de Retención Documental de la oficina 124000. Reemplazará la carpeta de Google Drive «Repositorio interno Sistema de Bibliotecas Jorge Roa Martínez».
 
 - **Herramienta (versión preliminar):** `https://mauriciocantor-rgb.github.io/Flip/biblioteca-utp/repositorio-interno/`
-- **Estado:** versión 0.3.0-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
+- **Estado:** versión 0.3.1-prueba (16/12/2026). **Solo estructura**: no contiene documentos ni se conecta a ningún servidor.
 
 ## Cómo funciona (versión de prueba 0.3)
 
